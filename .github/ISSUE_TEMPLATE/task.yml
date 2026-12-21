@@ -1,0 +1,19 @@
+name: Task
+description: A piece of work someone can pick up
+labels: [task]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What to do
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size
+      options: [Small (1 to 3 hours), Medium (up to a day)]

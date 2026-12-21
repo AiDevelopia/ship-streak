@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+/* Colours from build.aidevelopia.com */
+:root {
+  --sky: #cfe8f3;
+  --green: #0f5132;
+  --sun: #ffc24b;
+  --ink: #10241a;
+  --ground: #8fa399;
+}
+
+@theme inline {
+  --color-sky: var(--sky);
+  --color-green: var(--green);
+  --color-sun: var(--sun);
+  --color-ink: var(--ink);
+  --color-ground: var(--ground);
+  --font-sans: var(--font-bricolage);
+}
+
+body {
+  background: var(--sky);
+  color: var(--ink);
+}
