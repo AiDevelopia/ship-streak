@@ -49,9 +49,13 @@ Stack: Next.js, React, TypeScript, Tailwind CSS, Supabase (later), Vitest.
 
 ## Help build it
 
-Pick a task from [the issues](https://github.com/AiDevelopia/ship-streak/issues), comment "I'll take this", and read [CONTRIBUTING.md](CONTRIBUTING.md). Design, writing, testing and clips count the same as code.
+New to GitHub? Start with [FIRST_TIME.md](FIRST_TIME.md). It takes about 15 minutes, in your browser.
 
-Questions: the #build-in-public channel on our [Discord](https://build.aidevelopia.com).
+Already comfortable? Pick a task from [the issues](https://github.com/AiDevelopia/ship-streak/issues), comment "I'll take this", and read [CONTRIBUTING.md](CONTRIBUTING.md). Design, writing, testing and clips count the same as code.
+
+Just want to watch? Follow along in #ship-streak and join the Saturday calls.
+
+Questions: the #ship-streak channel on our [Discord](https://build.aidevelopia.com).
 
 ## Safety
 

@@ -1,0 +1,7 @@
+# Contributors
+
+Everyone who has helped build Ship Streak. New here? See [FIRST_TIME.md](FIRST_TIME.md) to add your name.
+
+Format: `- Your Name (@github-username), your role, your city or country (optional)`
+
+- Austin Opia (@thomsontochi), maintainer, Lagos

@@ -2,6 +2,8 @@
 
 Thanks for building with us. This is volunteer work, not a job offer.
 
+**Never used GitHub?** Start with [FIRST_TIME.md](FIRST_TIME.md): add your name to the contributors list, all in your browser.
+
 ## Take a task
 
 1. Find an open [issue](https://github.com/AiDevelopia/ship-streak/issues). New to this? Look for the `good first issue` label.
@@ -32,8 +34,8 @@ We aim to review within 48 hours (outside the holiday days above). Only maintain
 
 ## Credit and certificates
 
-Finish at least one accepted task by Friday 15 January 2027 and you get a certificate and a place on the credits page. Accepted means merged, or marked done on its issue by a maintainer. It states your name, what you did, the date and a link to the proof. It's issued by the Developia community, not an accredited qualification.
+Finish at least one accepted task by Friday 15 January 2027 and you get a certificate and a place on the credits page. Adding your name to [CONTRIBUTORS.md](CONTRIBUTORS.md) counts. Accepted means merged, or marked done on its issue by a maintainer. It states your name, what you did, the date and a link to the proof. It's issued by the Developia community, not an accredited qualification.
 
 We only publish the name or handle you approve. Under 18: handle only, no photo. You can ask us to remove your name later.
 
-Questions: ask in #build-in-public on Discord or on the issue.
+Questions: ask in #ship-streak on Discord or on the issue.
