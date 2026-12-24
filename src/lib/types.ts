@@ -7,6 +7,8 @@ export interface Builder {
   timeZone: string;
   /** Days of the week that don't break a streak. 0 = Sunday ... 6 = Saturday. */
   restDays: number[];
+  /** Dates off, YYYY-MM-DD. They don't break a streak or add to it. */
+  holidays: string[];
   role: string;
 }
 

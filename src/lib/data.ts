@@ -31,5 +31,10 @@ export async function getLogs(handle?: string): Promise<Log[]> {
 
 export async function streakFor(builder: Builder): Promise<number> {
   const logs = await getLogs(builder.handle);
-  return currentStreak(logs.map((l) => l.date), localDate(new Date(), builder.timeZone));
+  return currentStreak(
+    logs.map((l) => l.date),
+    localDate(new Date(), builder.timeZone),
+    builder.restDays,
+    builder.holidays,
+  );
 }
