@@ -5,3 +5,4 @@ Everyone who has helped build Ship Streak. New here? See [FIRST_TIME.md](FIRST_T
 Format: `- Your Name (@github-username), your role, your city or country (optional)`
 
 - Austin Opia (@thomsontochi), maintainer, Lagos
+- Aklah Emmanuel (@aklah4), Backend Engineer, Winnipeg 
