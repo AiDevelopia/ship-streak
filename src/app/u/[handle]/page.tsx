@@ -12,6 +12,7 @@ import {
   Minus,
   TrendingUp,
 } from "lucide-react";
+import ProfileAvatar from "./ProfileAvatar";
 import { getBuilder, getLogs, streakFor } from "@/lib/data";
 import { localDate } from "@/lib/streak";
 
@@ -73,7 +74,7 @@ function formatDate(date: string): string {
     day: "numeric",
     year: "numeric",
     timeZone: "UTC",
-  }).format(new Date(`${date}T12:00:00Z`));
+  }).format(new Date(`${date}T00:00:00Z`));
 }
 
 export default function Profile(props: PageProps<"/u/[handle]">) {
@@ -120,16 +121,10 @@ async function ProfileBody({
   return (
     <main className="min-h-screen px-4 py-8 sm:px-6 sm:py-12">
       <div className="mx-auto w-full max-w-5xl">
-
         {/* Profile header */}
         <header className="mb-8 flex flex-col gap-5 rounded-3xl border border-ink/10 bg-white p-5 shadow-sm sm:mb-10 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div className="flex min-w-0 items-center gap-4 sm:gap-6">
-            <div
-              className="flex size-16 shrink-0 items-center justify-center rounded-full bg-green text-2xl font-bold text-white sm:size-20 sm:text-3xl"
-              aria-label={`${builder.name}'s avatar`}
-            >
-              {builder.name.charAt(0).toUpperCase()}
-            </div>
+            <ProfileAvatar name={builder.name} />
 
             <div className="min-w-0">
               <p className="mb-1 text-xs font-bold uppercase tracking-[0.18em] text-green">
