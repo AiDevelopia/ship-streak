@@ -31,7 +31,7 @@ export default function Profile(props: PageProps<"/u/[handle]">) {
       fallback={
         <div className="w-full">
           <div className="mx-auto max-w-5xl">
-            <p className="text-sm font-medium text-ink/60" role="status">
+            <p className="text-sm font-medium text-ink/70" role="status">
               Loading profile...
             </p>
           </div>
@@ -73,12 +73,12 @@ async function ProfileBody({
         {/* Profile header */}
         <header className="mb-8 flex flex-col gap-5 rounded-3xl border border-ink/10 bg-white p-5 shadow-sm sm:mb-10 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div className="flex min-w-0 items-center gap-4 sm:gap-6">
-            {/* Circular initial avatar */}
+            {/* Emoji-safe circular initial avatar */}
             <div
               className="flex size-20 shrink-0 items-center justify-center rounded-full bg-green text-3xl font-bold text-white ring-2 ring-ink/10 sm:size-24 sm:text-4xl"
               aria-label={`${builder.name}'s avatar`}
             >
-              {builder.name.charAt(0).toUpperCase()}
+              {Array.from(builder.name)[0]?.toUpperCase() ?? "?"}
             </div>
 
             <div className="min-w-0">
@@ -90,7 +90,7 @@ async function ProfileBody({
                 {builder.name}
               </h1>
 
-              <p className="mt-1 text-sm text-ink/55 sm:text-base">
+              <p className="mt-1 break-words text-sm text-ink/70 sm:text-base">
                 @{builder.handle}
                 <span className="mx-1">·</span>
                 {builder.role}
@@ -98,7 +98,7 @@ async function ProfileBody({
             </div>
           </div>
 
-          <div className="flex w-fit items-center gap-2 rounded-full bg-sky px-4 py-2 text-sm font-semibold text-green">
+          <div className="flex w-fit shrink-0 items-center gap-2 rounded-full bg-sky px-4 py-2 text-sm font-semibold text-green">
             <span className="size-2 rounded-full bg-green" />
             Public profile
           </div>
@@ -125,7 +125,7 @@ async function ProfileBody({
               </span>
             </p>
 
-            <p className="mt-2 flex items-center gap-2 text-sm text-ink/65">
+            <p className="mt-2 flex items-center gap-2 text-sm text-ink/70">
               <TrendingUp className="size-4" />
               Consecutive days with activity
             </p>
@@ -133,7 +133,7 @@ async function ProfileBody({
 
           <div className="rounded-3xl border border-ink/10 bg-white p-6 shadow-sm sm:p-7">
             <div className="mb-5 flex items-center justify-between">
-              <p className="text-sm font-semibold text-ink/60">
+              <p className="text-sm font-semibold text-ink/70">
                 Total logs
               </p>
 
@@ -144,7 +144,7 @@ async function ProfileBody({
               {logs.length}
             </p>
 
-            <p className="mt-2 flex items-center gap-2 text-sm text-ink/55">
+            <p className="mt-2 flex items-center gap-2 text-sm text-ink/70">
               <Activity className="size-4" />
               Updates shared with the community
             </p>
@@ -163,12 +163,12 @@ async function ProfileBody({
                 </h2>
               </div>
 
-              <p className="text-sm text-ink/55">
+              <p className="text-sm text-ink/70">
                 A look at the last seven days
               </p>
             </div>
 
-            <p className="text-xs text-ink/45">
+            <p className="text-xs text-ink/70">
               Builder&apos;s local time
             </p>
           </div>
@@ -193,7 +193,7 @@ async function ProfileBody({
                   className="flex min-w-0 flex-col items-center gap-2"
                   aria-label={`${item.day}, ${formatDate(item.date)}: ${statusLabel}`}
                 >
-                  <span className="text-xs font-semibold text-ink/50 sm:text-sm">
+                  <span className="text-xs font-semibold text-ink/70 sm:text-sm">
                     {item.day}
                   </span>
 
@@ -205,7 +205,7 @@ async function ProfileBody({
                           ? "bg-sun/60 text-ink"
                           : isRest
                             ? "bg-sky text-green"
-                            : "bg-ink/5 text-ink/40"
+                            : "bg-ink/5 text-ink/70"
                     }`}
                     title={statusLabel}
                   >
@@ -220,7 +220,7 @@ async function ProfileBody({
                     )}
                   </div>
 
-                  <span className="text-xs font-medium text-ink/45">
+                  <span className="text-xs font-medium text-ink/70">
                     {item.number}
                   </span>
                 </div>
@@ -230,22 +230,22 @@ async function ProfileBody({
 
           {/* Activity legend */}
           <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 border-t border-ink/10 pt-5">
-            <div className="flex items-center gap-2 text-xs text-ink/60">
+            <div className="flex items-center gap-2 text-xs text-ink/70">
               <span className="size-3 rounded bg-green" />
               Logged
             </div>
 
-            <div className="flex items-center gap-2 text-xs text-ink/60">
+            <div className="flex items-center gap-2 text-xs text-ink/70">
               <span className="size-3 rounded bg-sky" />
               Rest day
             </div>
 
-            <div className="flex items-center gap-2 text-xs text-ink/60">
+            <div className="flex items-center gap-2 text-xs text-ink/70">
               <span className="size-3 rounded bg-sun/60" />
               Holiday
             </div>
 
-            <div className="flex items-center gap-2 text-xs text-ink/60">
+            <div className="flex items-center gap-2 text-xs text-ink/70">
               <span className="size-3 rounded bg-ink/10" />
               No log
             </div>
@@ -255,16 +255,16 @@ async function ProfileBody({
         {/* Recent logs */}
         <section className="rounded-3xl border border-ink/10 bg-white p-5 shadow-sm sm:p-7">
           <div className="mb-6 flex items-center justify-between gap-3">
-            <div>
+            <div className="min-w-0 break-words">
               <div className="mb-2 flex items-center gap-2">
-                <FileText className="size-5 text-green" />
+                <FileText className="size-5 shrink-0 text-green" />
 
-                <h2 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">
+                <h2 className="break-words text-xl font-bold tracking-tight text-ink sm:text-2xl">
                   Recent logs
                 </h2>
               </div>
 
-              <p className="text-sm text-ink/55">
+              <p className="break-words text-sm text-ink/70">
                 The latest updates from {builder.name}
               </p>
             </div>
@@ -288,7 +288,7 @@ async function ProfileBody({
                 No logs yet
               </h3>
 
-              <p className="mt-1 text-sm text-ink/55">
+              <p className="mt-1 text-sm text-ink/70">
                 This builder hasn&apos;t shared any updates.
               </p>
             </div>
