@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Bricolage_Grotesque } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
-import Image from "next/image";
 
 const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"] });
 
@@ -16,11 +15,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${bricolage.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col font-sans">
         <header className="bg-green text-white">
-          <nav className="mx-auto flex max-w-3xl items-center gap-6 px-5 py-4">
-            <Link href="/" className="text-xl font-extrabold">Ship Streak</Link>
-            <Link href="/log" className="ml-auto">Post a log</Link>
-            <Link href="/about">About</Link>
-            <Link href="/leaderboard">Leaderboard</Link>
+          <nav className="mx-auto flex max-w-3xl items-center gap-3 px-5 py-4 text-sm sm:gap-6 sm:text-base">
+            <Link href="/" className="shrink-0 whitespace-nowrap text-lg font-extrabold sm:text-xl">Ship Streak</Link>
+            <Link href="/log" className="ml-auto shrink-0 whitespace-nowrap">Post a log</Link>
+            <Link href="/about" className="shrink-0 whitespace-nowrap">About</Link>
+            <Link href="/leaderboard" className="shrink-0 whitespace-nowrap">Leaderboard</Link>
           </nav>
         </header>
         <main className="mx-auto w-full max-w-3xl flex-1 px-5 py-10">{children}</main>
@@ -58,28 +57,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   and growing together.
                 </p>
 
-                {/* Newsletter UI - backend integration required */}
-                <div className="mt-6">
-                  <h3 className="mb-3 font-bold">
-                    Get the latest updates
-                  </h3>
-
-                  <div className="flex flex-col gap-2">
-                    <input
-                      type="email"
-                      placeholder="your@email.com"
-                      aria-label="Your email address"
-                      className="w-full rounded-lg border border-white/10 bg-white/10 px-4 py-3 text-white outline-none placeholder:text-white/60 focus:border-sun"
-                    />
-
-                    <button
-                      type="button"
-                      className="w-full rounded-lg bg-sun px-5 py-3 font-bold text-ink transition hover:brightness-95"
-                    >
-                      Stay connected →
-                    </button>
-                  </div>
-                </div>
               </div>
 
               {/* Explore */}
@@ -140,20 +117,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 </ul>
               </div>
 
-              {/* Community */}
-              <div>
-                <h3 className="mb-4 text-lg font-bold">Community</h3>
-                <ul className="space-y-2 text-white/80">
-                  <li>
-                    <a href="https://build.aidevelopia.com" target="_blank" rel="noopener noreferrer" className="transition hover:text-sun">
-                      Developia ↗
-                    </a>
-                  </li>
-                  <li>Discord</li>
-                  <li>LinkedIn</li>
-                  <li>X (Twitter)</li>
-                </ul>
-              </div>
+
 
             </div>
 
@@ -164,7 +128,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </h2>
 
               <p className="mt-4 text-sm leading-relaxed text-white/75 md:text-base">
-                You don't have to build something big every day.
+                You don&apos;t have to build something big every day.
                 Just keep showing up.
               </p>
             </div>
@@ -184,8 +148,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 >
                   GitHub
                 </a>
-                <span>Privacy</span>
-                <span>Terms</span>
               </div>
             </div>
 
