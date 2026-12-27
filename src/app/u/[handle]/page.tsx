@@ -12,61 +12,9 @@ import {
   Minus,
   TrendingUp,
 } from "lucide-react";
-import ProfileAvatar from "./ProfileAvatar";
 import { getBuilder, getLogs, streakFor } from "@/lib/data";
+import { getActivity } from "@/lib/activity";
 import { localDate } from "@/lib/streak";
-
-type ActivityDay = {
-  date: string;
-  day: string;
-  number: string;
-  status: "logged" | "rest" | "missed";
-};
-
-function previousDay(date: string): string {
-  const value = new Date(`${date}T00:00:00Z`);
-  value.setUTCDate(value.getUTCDate() - 1);
-  return value.toISOString().slice(0, 10);
-}
-
-function getActivity(
-  today: string,
-  logDates: string[],
-  restDays: number[],
-): ActivityDay[] {
-  const loggedDates = new Set(logDates);
-  const days: ActivityDay[] = [];
-
-  for (let daysAgo = 6; daysAgo >= 0; daysAgo--) {
-    let date = today;
-
-    for (let i = 0; i < daysAgo; i++) {
-      date = previousDay(date);
-    }
-
-    const weekday = new Date(`${date}T12:00:00Z`).getUTCDay();
-
-    let status: ActivityDay["status"] = "missed";
-
-    if (loggedDates.has(date)) {
-      status = "logged";
-    } else if (restDays.includes(weekday)) {
-      status = "rest";
-    }
-
-    days.push({
-      date,
-      day: new Intl.DateTimeFormat("en", {
-        weekday: "short",
-        timeZone: "UTC",
-      }).format(new Date(`${date}T12:00:00Z`)),
-      number: date.slice(-2),
-      status,
-    });
-  }
-
-  return days;
-}
 
 function formatDate(date: string): string {
   return new Intl.DateTimeFormat("en", {
@@ -81,13 +29,13 @@ export default function Profile(props: PageProps<"/u/[handle]">) {
   return (
     <Suspense
       fallback={
-        <main className="min-h-screen px-4 py-12 sm:px-6">
+        <div className="w-full">
           <div className="mx-auto max-w-5xl">
             <p className="text-sm font-medium text-ink/60" role="status">
               Loading profile...
             </p>
           </div>
-        </main>
+        </div>
       }
     >
       <ProfileBody params={props.params} />
@@ -116,15 +64,22 @@ async function ProfileBody({
     today,
     logs.map((log) => log.date),
     builder.restDays,
+    builder.holidays ?? [],
   );
 
   return (
-    <main className="min-h-screen px-4 py-8 sm:px-6 sm:py-12">
+    <div className="w-full">
       <div className="mx-auto w-full max-w-5xl">
         {/* Profile header */}
         <header className="mb-8 flex flex-col gap-5 rounded-3xl border border-ink/10 bg-white p-5 shadow-sm sm:mb-10 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div className="flex min-w-0 items-center gap-4 sm:gap-6">
-            <ProfileAvatar name={builder.name} />
+            {/* Circular initial avatar */}
+            <div
+              className="flex size-20 shrink-0 items-center justify-center rounded-full bg-green text-3xl font-bold text-white ring-2 ring-ink/10 sm:size-24 sm:text-4xl"
+              aria-label={`${builder.name}'s avatar`}
+            >
+              {builder.name.charAt(0).toUpperCase()}
+            </div>
 
             <div className="min-w-0">
               <p className="mb-1 text-xs font-bold uppercase tracking-[0.18em] text-green">
@@ -202,6 +157,7 @@ async function ProfileBody({
             <div>
               <div className="mb-2 flex items-center gap-2">
                 <Activity className="size-5 text-green" />
+
                 <h2 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">
                   Weekly activity
                 </h2>
@@ -221,14 +177,21 @@ async function ProfileBody({
             {activity.map((item) => {
               const isLogged = item.status === "logged";
               const isRest = item.status === "rest";
+              const isHoliday = item.status === "holiday";
+
+              const statusLabel = isLogged
+                ? "Logged"
+                : isHoliday
+                  ? "Holiday"
+                  : isRest
+                    ? "Rest day"
+                    : "No log";
 
               return (
                 <div
                   key={item.date}
                   className="flex min-w-0 flex-col items-center gap-2"
-                  aria-label={`${item.day}, ${formatDate(item.date)}: ${
-                    isLogged ? "Logged" : isRest ? "Rest day" : "No log"
-                  }`}
+                  aria-label={`${item.day}, ${formatDate(item.date)}: ${statusLabel}`}
                 >
                   <span className="text-xs font-semibold text-ink/50 sm:text-sm">
                     {item.day}
@@ -238,13 +201,18 @@ async function ProfileBody({
                     className={`flex aspect-square w-full max-w-14 items-center justify-center rounded-xl sm:rounded-2xl ${
                       isLogged
                         ? "bg-green text-white"
-                        : isRest
-                          ? "bg-sky text-green"
-                          : "bg-ink/5 text-ink/40"
+                        : isHoliday
+                          ? "bg-sun/60 text-ink"
+                          : isRest
+                            ? "bg-sky text-green"
+                            : "bg-ink/5 text-ink/40"
                     }`}
+                    title={statusLabel}
                   >
                     {isLogged ? (
                       <Check className="size-5" strokeWidth={2.5} />
+                    ) : isHoliday ? (
+                      <CalendarDays className="size-5" strokeWidth={2} />
                     ) : isRest ? (
                       <Minus className="size-5" strokeWidth={2} />
                     ) : (
@@ -260,6 +228,7 @@ async function ProfileBody({
             })}
           </div>
 
+          {/* Activity legend */}
           <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 border-t border-ink/10 pt-5">
             <div className="flex items-center gap-2 text-xs text-ink/60">
               <span className="size-3 rounded bg-green" />
@@ -269,6 +238,11 @@ async function ProfileBody({
             <div className="flex items-center gap-2 text-xs text-ink/60">
               <span className="size-3 rounded bg-sky" />
               Rest day
+            </div>
+
+            <div className="flex items-center gap-2 text-xs text-ink/60">
+              <span className="size-3 rounded bg-sun/60" />
+              Holiday
             </div>
 
             <div className="flex items-center gap-2 text-xs text-ink/60">
@@ -305,7 +279,10 @@ async function ProfileBody({
               className="rounded-2xl border border-dashed border-ink/20 bg-sky/30 px-5 py-10 text-center"
               role="status"
             >
-              <CalendarDays className="mx-auto size-9 text-green" strokeWidth={1.5} />
+              <CalendarDays
+                className="mx-auto size-9 text-green"
+                strokeWidth={1.5}
+              />
 
               <h3 className="mt-3 font-bold text-ink">
                 No logs yet
@@ -349,14 +326,7 @@ async function ProfileBody({
             </ul>
           )}
         </section>
-
-        {/* Footer */}
-        <footer className="py-8 text-center">
-          <p className="text-xs font-medium text-ink/40">
-            Built with consistency. Shared with Ship Streak.
-          </p>
-        </footer>
       </div>
-    </main>
+    </div>
   );
 }

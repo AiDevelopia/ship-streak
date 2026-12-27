@@ -1,10 +1,10 @@
 
 export default function Loading() {
   return (
-    <section
+    <div
       role="status"
       aria-label="Loading builder profile"
-      className="animate-pulse"
+      className="w-full animate-pulse"
     >
       <span className="sr-only">Loading profile...</span>
 
@@ -30,6 +30,6 @@ export default function Loading() {
       <p className="mt-5 text-sm font-semibold">
         Loading builder profile...
       </p>
-    </section>
+    </div>
   );
 }
