@@ -12,7 +12,7 @@ const principles = [
     number: "01",
     title: "Progress over perfection.",
     description:
-      "You don't need to build something extraordinary every day. A small improvement, a fixed bug or a new idea is progress worth sharing.",
+      "You don&apos;t need to build something extraordinary every day. A small improvement, a fixed bug or a new idea is progress worth sharing.",
   },
   {
     number: "02",
@@ -61,7 +61,13 @@ const steps = [
   },
 ];
 
-function SectionLabel({ children, className = "text-green" }: { children: string; className?: string }) {
+function SectionLabel({
+  children,
+  className = "text-green",
+}: {
+  children: string;
+  className?: string;
+}) {
   return (
     <p className={`mb-5 text-xs font-bold uppercase tracking-[0.2em] ${className}`}>
       {children}
@@ -198,7 +204,9 @@ export default function AboutPage() {
       {/* HOW IT WORKS */}
       <section className="bg-green px-5 py-20 text-white sm:px-10 sm:py-28">
         <div className="mx-auto max-w-7xl">
-          <SectionLabel className="text-sun">03 / How it works</SectionLabel>
+          <SectionLabel className="text-sun">
+            03 / How it works
+          </SectionLabel>
 
           <h2 className="max-w-3xl text-4xl font-extrabold leading-tight sm:text-6xl">
             Four steps. One simple habit.
