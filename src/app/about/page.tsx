@@ -12,7 +12,7 @@ const principles = [
     number: "01",
     title: "Progress over perfection.",
     description:
-      "You don't need to build something extraordinary every day. A small improvement, a fixed bug or a new idea is progress worth sharing.",
+      "You don&apos;t need to build something extraordinary every day. A small improvement, a fixed bug or a new idea is progress worth sharing.",
   },
   {
     number: "02",
@@ -61,9 +61,15 @@ const steps = [
   },
 ];
 
-function SectionLabel({ children }: { children: string }) {
+function SectionLabel({
+  children,
+  className = "text-green",
+}: {
+  children: string;
+  className?: string;
+}) {
   return (
-    <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-green">
+    <p className={`mb-5 text-xs font-bold uppercase tracking-[0.2em] ${className}`}>
       {children}
     </p>
   );
@@ -108,12 +114,12 @@ export default function AboutPage() {
       {/* MANIFESTO STATEMENT */}
       <section className="bg-green px-5 py-20 text-white sm:px-10 sm:py-28">
         <div className="mx-auto max-w-7xl">
-          <SectionLabel>
+          <SectionLabel className="text-sun">
             Our simple belief
           </SectionLabel>
 
           <h2 className="max-w-5xl text-4xl font-extrabold leading-tight sm:text-6xl lg:text-7xl">
-            You don't have to build something big every day.
+            You don&apos;t have to build something big every day.
             Just make sure you build something.
           </h2>
 
@@ -156,7 +162,7 @@ export default function AboutPage() {
               visible and showing up becomes a habit.
             </p>
 
-            <p>That's why we built Ship Streak.</p>
+            <p>That&apos;s why we built Ship Streak.</p>
           </div>
         </div>
       </section>
@@ -198,7 +204,9 @@ export default function AboutPage() {
       {/* HOW IT WORKS */}
       <section className="bg-green px-5 py-20 text-white sm:px-10 sm:py-28">
         <div className="mx-auto max-w-7xl">
-          <SectionLabel>03 / How it works</SectionLabel>
+          <SectionLabel className="text-sun">
+            03 / How it works
+          </SectionLabel>
 
           <h2 className="max-w-3xl text-4xl font-extrabold leading-tight sm:text-6xl">
             Four steps. One simple habit.
@@ -250,7 +258,7 @@ export default function AboutPage() {
             </p>
 
             <p className="mt-5 text-lg leading-8 text-ink/75">
-              It's an opportunity for developers and creators
+              It&apos;s an opportunity for developers and creators
               to collaborate and build a real product in the
               open. Design, writing, testing and code all
               contribute to the journey.
@@ -282,12 +290,12 @@ export default function AboutPage() {
           <SectionLabel>05 / Get involved</SectionLabel>
 
           <h2 className="max-w-4xl text-4xl font-extrabold leading-tight sm:text-6xl">
-            You don't have to be an expert to be part of this.
+            You don&apos;t have to be an expert to be part of this.
           </h2>
 
           <p className="mt-7 max-w-2xl text-lg leading-8 text-ink/70">
-            Whether you're a developer, designer, tester or
-            someone with an idea, there's room to contribute.
+            Whether you&apos;re a developer, designer, tester or
+            someone with an idea, there&apos;s room to contribute.
             Good products are built by people bringing different
             skills and perspectives together.
           </p>
@@ -322,7 +330,7 @@ export default function AboutPage() {
           </p>
 
           <h2 className="mx-auto mt-6 max-w-4xl text-5xl font-extrabold leading-tight sm:text-7xl">
-            There's room for you here.
+            There&apos;s room for you here.
           </h2>
 
           <p className="mx-auto mt-6 max-w-xl text-lg leading-8 text-ink/75">

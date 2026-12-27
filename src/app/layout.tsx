@@ -16,11 +16,36 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${bricolage.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col font-sans">
         <header className="bg-green text-white">
-          <nav className="mx-auto flex max-w-3xl items-center gap-6 px-5 py-4">
-            <Link href="/" className="text-xl font-extrabold">Ship Streak</Link>
-            <Link href="/log" className="ml-auto">Post a log</Link>
-            <Link href="/about">About</Link>
-            <Link href="/leaderboard">Leaderboard</Link>
+          <nav className="mx-auto flex max-w-3xl flex-nowrap items-center gap-3 px-5 py-4 text-sm sm:gap-6 sm:text-base">
+
+            <Link
+              href="/"
+              className="shrink-0 whitespace-nowrap text-base font-extrabold sm:text-xl"
+            >
+              Ship Streak
+            </Link>
+
+            <Link
+              href="/log"
+              className="ml-auto shrink-0 whitespace-nowrap"
+            >
+              Post a log
+            </Link>
+
+            <Link
+              href="/about"
+              className="shrink-0 whitespace-nowrap"
+            >
+              About
+            </Link>
+
+            <Link
+              href="/leaderboard"
+              className="shrink-0 whitespace-nowrap"
+            >
+              Leaderboard
+            </Link>
+
           </nav>
         </header>
         <main className="mx-auto w-full max-w-3xl flex-1 px-5 py-10">{children}</main>
@@ -58,7 +83,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   and growing together.
                 </p>
 
-                {/* Newsletter UI - backend integration required */}
+                {/* Future improvement : Newsletter UI - backend integration required */}
+                {/*
                 <div className="mt-6">
                   <h3 className="mb-3 font-bold">
                     Get the latest updates
@@ -79,7 +105,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                       Stay connected →
                     </button>
                   </div>
-                </div>
+                </div> */}
               </div>
 
               {/* Explore */}
@@ -149,9 +175,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                       Developia ↗
                     </a>
                   </li>
-                  <li>Discord</li>
-                  <li>LinkedIn</li>
-                  <li>X (Twitter)</li>
+                  {/* Future improvement :
+                   <li>Discord</li>
+                   <li>LinkedIn</li>
+                   <li>X (Twitter)</li>
+                   */}
+
                 </ul>
               </div>
 
@@ -164,7 +193,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </h2>
 
               <p className="mt-4 text-sm leading-relaxed text-white/75 md:text-base">
-                You don't have to build something big every day.
+                You don&apos;t have to build something big every day.
                 Just keep showing up.
               </p>
             </div>
@@ -174,19 +203,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <p>
                 © 2027 Ship Streak · A Developia Build In Public project
               </p>
-
-              <div className="flex flex-wrap gap-4">
-                <a
-                  href="https://github.com/AiDevelopia/ship-streak"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-sun"
-                >
-                  GitHub
-                </a>
-                <span>Privacy</span>
-                <span>Terms</span>
-              </div>
             </div>
 
           </div>
