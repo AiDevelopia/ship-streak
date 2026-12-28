@@ -1,36 +1,154 @@
 
 import Link from "next/link";
 import { Suspense } from "react";
-import { getBuilders, getLogs } from "@/lib/data";
+import {
+  Code2,
+  SquarePen,
+  Flame,
+  ArrowRight,
+} from "lucide-react";
+import { getBuilders, getLogs, streakFor } from "@/lib/data";
+import LatestLogsClient from "./latest-logs";
 
 export default function Home() {
   return (
-    <>
-      <h1 className="text-5xl font-extrabold tracking-tight">
-        Ship something every day.
-      </h1>
+    <main className="min-h-screen w-full bg-sky">
+      {/* Hero */}
+      <section className="relative w-full overflow-hidden bg-green text-white">
+        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-10 px-6 py-12 sm:px-8 md:min-h-[310px] md:flex-row md:items-center">
+          <div className="relative z-10 max-w-xl">
+            <h1 className="text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+              Ship something
+              <br />
+              <span className="text-sun">every day.</span>
+            </h1>
 
-      <p className="mt-3 text-lg">
-        Post one line about what you built. Keep your streak going.
-        Everyone can see the work.
-      </p>
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/85 sm:text-base">
+              Post one line about what you built.
+              <br />
+              Keep your streak going.
+              <br />
+              Everyone can see the work.
+            </p>
 
-      <p className="mt-2 text-sm">
-        You&apos;re looking at sample data. Nothing here is real yet.
-      </p>
+            <Link
+              href="/log"
+              className="mt-6 inline-flex items-center gap-2 rounded-lg bg-sun px-6 py-3 font-bold text-ink shadow-sm transition hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              <SquarePen size={18} strokeWidth={2.5} />
+              Post a log
+            </Link>
 
-      <h2 className="mt-10 text-2xl font-bold">Latest logs</h2>
+            <div className="mt-6 flex items-center gap-3 text-xs text-white/90">
+              <div className="flex -space-x-2">
+                {["A", "P", "L", "S"].map((letter) => (
+                  <span
+                    key={letter}
+                    className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-green bg-[#dce9df] text-xs font-bold text-green"
+                  >
+                    {letter}
+                  </span>
+                ))}
+              </div>
+              <span>Join builders shipping every day</span>
+            </div>
+          </div>
 
-      <Suspense
-        fallback={
-          <p className="mt-4" role="status" aria-live="polite">
-            Loading logs...
-          </p>
-        }
-      >
-        <LatestLogs />
-      </Suspense>
-    </>
+          {/* Decorative sun */}
+          <div
+            aria-hidden="true"
+            className="relative mx-auto flex h-52 w-52 shrink-0 items-center justify-center md:mr-12 md:h-64 md:w-64"
+          >
+            <div className="absolute h-full w-full rounded-full bg-white/[0.04]" />
+            <div className="absolute h-[82%] w-[82%] rounded-full bg-white/[0.055]" />
+            <div className="absolute h-[66%] w-[66%] rounded-full bg-white/[0.07]" />
+            <div className="relative h-[43%] w-[43%] rounded-full bg-sun" />
+
+            <span className="absolute right-0 top-5 text-sun">✦</span>
+            <span className="absolute bottom-5 left-2 text-sun">✦</span>
+            <span className="absolute left-0 top-12 text-sun">·</span>
+            <span className="absolute right-8 bottom-0 text-sun">✦</span>
+          </div>
+        </div>
+      </section>
+
+      {/* Main content */}
+      <section className="mx-auto grid w-full max-w-6xl gap-7 px-5 py-8 sm:px-8 lg:grid-cols-[1.8fr_0.9fr]">
+
+        {/* Latest logs */}
+        <div className="min-w-0">
+          <div>
+            <h2 className="text-xl font-bold text-ink">
+              Latest logs
+            </h2>
+            <p className="mt-1 text-sm text-gray-600">
+              What builders shipped recently.
+            </p>
+          </div>
+
+          <Suspense fallback={<LogsLoading />}>
+            <LatestLogs />
+          </Suspense>
+        </div>
+
+        {/* Sidebar */}
+        <aside className="space-y-5">
+
+          {/* How it works */}
+          <div className="rounded-xl bg-[#eaf3ed] p-5">
+            <h2 className="text-lg font-bold text-ink">
+              How it works
+            </h2>
+
+            <div className="mt-4 space-y-4">
+              {[
+                {
+                  icon: Code2,
+                  title: "1. Build something,",
+                  description: "however small.",
+                },
+                {
+                  icon: SquarePen,
+                  title: "2. Post one line",
+                  description: "about it.",
+                },
+                {
+                  icon: Flame,
+                  title: "3. Come back tomorrow",
+                  description: "to grow your streak.",
+                },
+              ].map((step) => {
+                const Icon = step.icon;
+
+                return (
+                  <div
+                    key={step.title}
+                    className="flex items-center gap-3 border-b border-[#d8e6dc] pb-3 last:border-0 last:pb-0"
+                  >
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#9bb7a5] text-green">
+                      <Icon size={20} strokeWidth={2} />
+                    </div>
+
+                    <p className="text-sm leading-relaxed text-ink">
+                      <span className="font-semibold">
+                        {step.title}
+                      </span>
+                      <br />
+                      {step.description}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Top streaks */}
+          <Suspense fallback={<StreaksLoading />}>
+            <TopStreaks />
+          </Suspense>
+        </aside>
+      </section>
+    </main>
   );
 }
 
@@ -40,43 +158,97 @@ async function LatestLogs() {
     getBuilders(),
   ]);
 
-  const names = new Map(
-    builders.map((builder) => [
-      builder.handle,
-      builder.name,
-    ])
+  return (
+    <LatestLogsClient
+      logs={logs}
+      builders={builders}
+    />
+  );
+}
+
+async function TopStreaks() {
+  const builders = await getBuilders();
+
+  const rankings = await Promise.all(
+    builders.map(async (builder) => ({
+      ...builder,
+      streak: await streakFor(builder),
+    }))
   );
 
-  if (logs.length === 0) {
-    return (
-      <p
-        className="mt-8 border-2 border-dashed border-ink p-6"
-        role="status"
-      >
-        No logs yet. Be the first to share what you built.
-      </p>
-    );
-  }
+  const topBuilders = rankings
+    .sort((a, b) => b.streak - a.streak)
+    .slice(0, 3);
 
   return (
-    <ul className="mt-4 space-y-3">
-      {logs.map((log) => (
-        <li
-          key={log.id}
-          className="border-2 border-ink bg-white p-4"
-        >
-          <Link
-            href={`/u/${log.handle}`}
-            className="font-bold underline"
+    <div className="rounded-xl border border-[#e5e9e7] bg-white p-5 shadow-sm">
+      <h2 className="text-lg font-bold text-ink">
+        Top streaks
+      </h2>
+
+      <ol className="mt-4 space-y-3">
+        {topBuilders.map((builder, index) => (
+          <li
+            key={builder.handle}
+            className="flex items-center justify-between gap-2 border-b border-[#edf0ee] pb-3 last:border-0 last:pb-0"
           >
-            {names.get(log.handle) ?? log.handle}
-          </Link>
+            <div className="flex min-w-0 items-center gap-2">
+              <span
+                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
+                  index === 0
+                    ? "bg-sun text-[#654600]"
+                    : index === 1
+                      ? "bg-[#cbd2d0] text-[#27332d]"
+                      : "bg-[#d9b17b] text-[#593b1a]"
+                }`}
+              >
+                {index + 1}
+              </span>
 
-          <span className="ml-2 text-sm">{log.date}</span>
+              <Link
+                href={`/u/${builder.handle}`}
+                className="truncate text-sm font-medium text-ink hover:underline"
+              >
+                {builder.name}
+              </Link>
+            </div>
 
-          <p className="mt-1">{log.text}</p>
-        </li>
-      ))}
-    </ul>
+            <span className="shrink-0 text-sm font-semibold text-[#26382e]">
+              {builder.streak} days
+            </span>
+          </li>
+        ))}
+      </ol>
+
+      <Link
+        href="/leaderboard"
+        className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-green hover:underline"
+      >
+        View leaderboard
+        <ArrowRight size={16} />
+      </Link>
+    </div>
+  );
+}
+
+function LogsLoading() {
+  return (
+    <p
+      className="mt-5 rounded-xl border border-[#e5e9e7] bg-white p-5 text-sm text-gray-500"
+      role="status"
+    >
+      Loading latest logs...
+    </p>
+  );
+}
+
+function StreaksLoading() {
+  return (
+    <p
+      className="rounded-xl border border-[#e5e9e7] bg-white p-5 text-sm text-gray-500"
+      role="status"
+    >
+      Loading top streaks...
+    </p>
   );
 }

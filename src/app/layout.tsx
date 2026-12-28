@@ -1,63 +1,42 @@
+
 import type { Metadata } from "next";
 import { Bricolage_Grotesque } from "next/font/google";
-import Link from "next/link";
-import "./globals.css";
 import Image from "next/image";
+import Link from "next/link";
 
-const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"] });
+import SiteHeader from "./site-header";
+import "./globals.css";
+
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
+  subsets: ["latin"],
+});
 
 export const metadata: Metadata = {
   title: "Ship Streak",
-  description: "Post what you built today. Keep your streak. Built in public by Developia Build In Public.",
+  description:
+    "Post what you built today. Keep your streak. Built in public by Developia Build In Public.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${bricolage.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col font-sans">
-        <header className="bg-green text-white">
-          <nav className="mx-auto flex max-w-3xl flex-nowrap items-center gap-3 px-5 py-4 text-sm sm:gap-6 sm:text-base">
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${bricolage.variable} h-full antialiased`}
+    >
+      <body className="flex min-h-screen w-full flex-col bg-sky font-sans text-ink">
+        <SiteHeader />
 
-            <Link
-              href="/"
-              className="shrink-0 whitespace-nowrap text-base font-extrabold sm:text-xl"
-            >
-              Ship Streak
-            </Link>
+        {/* FULL-WIDTH PAGE CONTENT */}
+        <div className="w-full flex-1">{children}</div>
 
-            <Link
-              href="/log"
-              className="ml-auto shrink-0 whitespace-nowrap"
-            >
-              Post a log
-            </Link>
-
-            <Link
-              href="/about"
-              className="shrink-0 whitespace-nowrap"
-            >
-              About
-            </Link>
-
-            <Link
-              href="/leaderboard"
-              className="shrink-0 whitespace-nowrap"
-            >
-              Leaderboard
-            </Link>
-
-          </nav>
-        </header>
-        <main className="mx-auto w-full max-w-3xl flex-1 px-5 py-10">{children}</main>
-        {/* Task #3: a real footer and an About page. */}
-
+        {/* LATEST UPSTREAM FOOTER */}
         <footer className="mb-0 w-full rounded-none bg-green px-6 py-10 text-white md:px-10 md:py-12">
           <div className="mx-auto max-w-7xl">
-
             {/* Main footer columns */}
             <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-
-              {/* Brand and newsletter */}
+              {/* Brand */}
               <div>
                 <Link href="/" className="inline-flex items-center gap-3">
                   <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white">
@@ -75,47 +54,43 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 </Link>
 
                 <h2 className="mt-6 text-3xl font-extrabold leading-tight">
-                  Build daily. <span className="text-sun">Ship consistently.</span>
+                  Build daily.{" "}
+                  <span className="text-sun">Ship consistently.</span>
                 </h2>
 
                 <p className="mt-4 max-w-sm text-base leading-relaxed text-white/80">
-                  A community of developers building in public, sharing progress
-                  and growing together.
+                  A community of developers building in public, sharing
+                  progress and growing together.
                 </p>
-
-                {/* Future improvement : Newsletter UI - backend integration required */}
-                {/*
-                <div className="mt-6">
-                  <h3 className="mb-3 font-bold">
-                    Get the latest updates
-                  </h3>
-
-                  <div className="flex flex-col gap-2">
-                    <input
-                      type="email"
-                      placeholder="your@email.com"
-                      aria-label="Your email address"
-                      className="w-full rounded-lg border border-white/10 bg-white/10 px-4 py-3 text-white outline-none placeholder:text-white/60 focus:border-sun"
-                    />
-
-                    <button
-                      type="button"
-                      className="w-full rounded-lg bg-sun px-5 py-3 font-bold text-ink transition hover:brightness-95"
-                    >
-                      Stay connected →
-                    </button>
-                  </div>
-                </div> */}
               </div>
 
               {/* Explore */}
               <div>
                 <h3 className="mb-4 text-lg font-bold">Explore</h3>
                 <ul className="space-y-2 text-white/80">
-                  <li><Link className="transition hover:text-sun" href="/">Home</Link></li>
-                  <li><Link className="transition hover:text-sun" href="/about">About</Link></li>
-                  <li><Link className="transition hover:text-sun" href="/leaderboard">Leaderboard</Link></li>
-                  <li><Link className="transition hover:text-sun" href="/">Latest Logs</Link></li>
+                  <li>
+                    <Link className="transition hover:text-sun" href="/">
+                      Home
+                    </Link>
+                  </li>
+                  <li>
+                    <Link className="transition hover:text-sun" href="/about">
+                      About
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      className="transition hover:text-sun"
+                      href="/leaderboard"
+                    >
+                      Leaderboard
+                    </Link>
+                  </li>
+                  <li>
+                    <Link className="transition hover:text-sun" href="/">
+                      Latest Logs
+                    </Link>
+                  </li>
                 </ul>
               </div>
 
@@ -171,19 +146,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <h3 className="mb-4 text-lg font-bold">Community</h3>
                 <ul className="space-y-2 text-white/80">
                   <li>
-                    <a href="https://build.aidevelopia.com" target="_blank" rel="noopener noreferrer" className="transition hover:text-sun">
+                    <a
+                      href="https://build.aidevelopia.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="transition hover:text-sun"
+                    >
                       Developia ↗
                     </a>
                   </li>
-                  {/* Future improvement :
-                   <li>Discord</li>
-                   <li>LinkedIn</li>
-                   <li>X (Twitter)</li>
-                   */}
-
                 </ul>
               </div>
-
             </div>
 
             {/* Closing message */}
@@ -198,13 +171,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </p>
             </div>
 
-            {/* Copyright and bottom links */}
+            {/* Copyright */}
             <div className="flex flex-col gap-4 border-t border-white/20 pt-6 text-sm text-white/70 md:flex-row md:items-center md:justify-between">
               <p>
                 © 2027 Ship Streak · A Developia Build In Public project
               </p>
             </div>
-
           </div>
         </footer>
       </body>

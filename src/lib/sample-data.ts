@@ -1,3 +1,4 @@
+
 // Made-up builders and logs so the app runs with no keys and no database.
 // Edit freely: nothing here is real.
 import type { Builder, Log } from "./types";
