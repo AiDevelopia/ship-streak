@@ -12,12 +12,13 @@ import LatestLogsClient from "./latest-logs";
 
 export default function Home() {
   return (
-    <main className="min-h-screen w-full bg-sky">
+    <main className="min-h-screen w-full min-w-0 bg-sky">
       {/* Hero */}
-      <section className="relative w-full overflow-hidden bg-green text-white">
-        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-10 px-6 py-12 sm:px-8 md:min-h-[310px] md:flex-row md:items-center">
-          <div className="relative z-10 max-w-xl">
-            <h1 className="text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+      <section className="relative w-full min-w-0 overflow-hidden bg-green text-white">
+        <div className="mx-auto flex w-full min-w-0 max-w-6xl flex-col justify-between gap-8 px-4 py-10 sm:gap-10 sm:px-8 sm:py-12 md:min-h-[310px] md:flex-row md:items-center">
+          {/* Hero content */}
+          <div className="relative z-10 w-full min-w-0 max-w-xl">
+            <h1 className="break-words text-[clamp(1.5rem,8vw,3rem)] font-extrabold leading-tight tracking-tight sm:text-5xl">
               Ship something
               <br />
               <span className="text-sun">every day.</span>
@@ -33,14 +34,14 @@ export default function Home() {
 
             <Link
               href="/log"
-              className="mt-6 inline-flex items-center gap-2 rounded-lg bg-sun px-6 py-3 font-bold text-ink shadow-sm transition hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="mt-6 inline-flex max-w-full items-center gap-2 rounded-lg bg-sun px-6 py-3 font-bold text-ink shadow-sm transition hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
               <SquarePen size={18} strokeWidth={2.5} />
               Post a log
             </Link>
 
-            <div className="mt-6 flex items-center gap-3 text-xs text-white/90">
-              <div className="flex -space-x-2">
+            <div className="mt-6 flex min-w-0 flex-wrap items-center gap-3 text-xs text-white/90">
+              <div className="flex shrink-0 -space-x-2">
                 {["A", "P", "L", "S"].map((letter) => (
                   <span
                     key={letter}
@@ -50,14 +51,17 @@ export default function Home() {
                   </span>
                 ))}
               </div>
-              <span>Join builders shipping every day</span>
+
+              <span className="min-w-0 break-words">
+                Join builders shipping every day
+              </span>
             </div>
           </div>
 
           {/* Decorative sun */}
           <div
             aria-hidden="true"
-            className="relative mx-auto flex h-52 w-52 shrink-0 items-center justify-center md:mr-12 md:h-64 md:w-64"
+            className="relative mx-auto flex h-[min(13rem,65vw)] w-[min(13rem,65vw)] max-w-full shrink items-center justify-center md:mr-12 md:h-64 md:w-64 md:shrink-0"
           >
             <div className="absolute h-full w-full rounded-full bg-white/[0.04]" />
             <div className="absolute h-[82%] w-[82%] rounded-full bg-white/[0.055]" />
@@ -73,14 +77,14 @@ export default function Home() {
       </section>
 
       {/* Main content */}
-      <section className="mx-auto grid w-full max-w-6xl gap-7 px-5 py-8 sm:px-8 lg:grid-cols-[1.8fr_0.9fr]">
-
+      <section className="mx-auto grid w-full min-w-0 max-w-6xl grid-cols-1 gap-7 px-4 py-8 sm:px-8 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,0.9fr)]">
         {/* Latest logs */}
         <div className="min-w-0">
           <div>
             <h2 className="text-xl font-bold text-ink">
               Latest logs
             </h2>
+
             <p className="mt-1 text-sm text-gray-600">
               What builders shipped recently.
             </p>
@@ -92,10 +96,9 @@ export default function Home() {
         </div>
 
         {/* Sidebar */}
-        <aside className="space-y-5">
-
+        <aside className="min-w-0 space-y-5">
           {/* How it works */}
-          <div className="rounded-xl bg-[#eaf3ed] p-5">
+          <div className="min-w-0 rounded-xl bg-[#eaf3ed] p-5">
             <h2 className="text-lg font-bold text-ink">
               How it works
             </h2>
@@ -123,13 +126,13 @@ export default function Home() {
                 return (
                   <div
                     key={step.title}
-                    className="flex items-center gap-3 border-b border-[#d8e6dc] pb-3 last:border-0 last:pb-0"
+                    className="flex min-w-0 items-center gap-3 border-b border-[#d8e6dc] pb-3 last:border-0 last:pb-0"
                   >
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#9bb7a5] text-green">
                       <Icon size={20} strokeWidth={2} />
                     </div>
 
-                    <p className="text-sm leading-relaxed text-ink">
+                    <p className="min-w-0 break-words text-sm leading-relaxed text-ink">
                       <span className="font-semibold">
                         {step.title}
                       </span>
@@ -181,7 +184,7 @@ async function TopStreaks() {
     .slice(0, 3);
 
   return (
-    <div className="rounded-xl border border-[#e5e9e7] bg-white p-5 shadow-sm">
+    <div className="min-w-0 rounded-xl border border-[#e5e9e7] bg-white p-5 shadow-sm">
       <h2 className="text-lg font-bold text-ink">
         Top streaks
       </h2>
@@ -190,7 +193,7 @@ async function TopStreaks() {
         {topBuilders.map((builder, index) => (
           <li
             key={builder.handle}
-            className="flex items-center justify-between gap-2 border-b border-[#edf0ee] pb-3 last:border-0 last:pb-0"
+            className="flex min-w-0 items-center justify-between gap-2 border-b border-[#edf0ee] pb-3 last:border-0 last:pb-0"
           >
             <div className="flex min-w-0 items-center gap-2">
               <span

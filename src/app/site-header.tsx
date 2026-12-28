@@ -18,12 +18,12 @@ export default function SiteHeader() {
     "text-sm font-semibold text-white transition hover:text-sun";
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-green text-white shadow-sm">
-      <nav className="mx-auto flex min-h-16 max-w-7xl items-center justify-between px-5 py-3 md:px-8">
+    <header className="sticky top-0 z-50 w-full min-w-0 bg-green text-white shadow-sm">
+      <nav className="mx-auto flex min-h-16 w-full min-w-0 max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-5 md:px-8">
         <Link
           href="/"
           onClick={closeMenu}
-          className="flex shrink-0 items-center gap-2"
+          className="flex min-w-0 shrink items-center gap-2"
         >
           <Image
             src="/icon.svg"
@@ -31,31 +31,41 @@ export default function SiteHeader() {
             width={36}
             height={36}
             priority
-            className="rounded-full"
+            className="shrink-0 rounded-full"
           />
-          <span className="text-xl font-extrabold tracking-tight">
+
+          <span className="truncate text-xl font-extrabold tracking-tight">
             Ship Streak
           </span>
         </Link>
 
+        {/* Desktop navigation */}
         <div className="hidden items-center gap-7 md:flex">
           <Link href="/log" className={linkClass}>
             Post a log
           </Link>
+
           <Link href="/about" className={linkClass}>
             About
           </Link>
+
           <Link href="/leaderboard" className={linkClass}>
             Leaderboard
           </Link>
+
           <AuthButton />
         </div>
 
+        {/* Mobile menu button */}
         <button
           type="button"
           onClick={() => setMenuOpen((open) => !open)}
-          className="flex h-10 w-10 items-center justify-center rounded-lg transition hover:bg-white/10 md:hidden"
-          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition hover:bg-white/10 md:hidden"
+          aria-label={
+            menuOpen
+              ? "Close navigation menu"
+              : "Open navigation menu"
+          }
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
         >
@@ -63,18 +73,29 @@ export default function SiteHeader() {
         </button>
       </nav>
 
+      {/* Mobile navigation */}
       {menuOpen && (
         <div
           id="mobile-navigation"
-          className="border-t border-white/15 px-5 py-5 md:hidden"
+          className="w-full min-w-0 border-t border-white/15 px-5 py-5 md:hidden"
         >
-          <div className="flex flex-col items-start gap-5">
-            <Link href="/log" onClick={closeMenu} className={linkClass}>
+          <div className="flex min-w-0 flex-col items-start gap-5">
+            <Link
+              href="/log"
+              onClick={closeMenu}
+              className={linkClass}
+            >
               Post a log
             </Link>
-            <Link href="/about" onClick={closeMenu} className={linkClass}>
+
+            <Link
+              href="/about"
+              onClick={closeMenu}
+              className={linkClass}
+            >
               About
             </Link>
+
             <Link
               href="/leaderboard"
               onClick={closeMenu}
@@ -82,6 +103,7 @@ export default function SiteHeader() {
             >
               Leaderboard
             </Link>
+
             <AuthButton />
           </div>
         </div>

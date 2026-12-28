@@ -1,7 +1,7 @@
 
 @import "tailwindcss";
 
-/* Original colours from build.aidevelopia.com */
+/* Original Ship Streak colours */
 :root {
   --sky: #cfe8f3;
   --green: #0f5132;
@@ -36,7 +36,24 @@ body {
   margin: 0;
   background: var(--sky);
   color: var(--ink);
-  overflow-x: hidden;
+}
+
+/* Prevent flex and grid children from forcing wider layouts */
+main,
+section,
+header,
+footer,
+aside,
+nav {
+  min-width: 0;
+}
+
+/* Media should stay within their containers */
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
 }
 
 /* Better interaction */
@@ -58,15 +75,21 @@ button:focus-visible {
   color: var(--ink);
 }
 
-/* Responsive images */
-img,
-svg {
-  max-width: 100%;
-}
-
 /* Smooth transitions */
 a,
 button {
-  transition-property: color, background-color, border-color, box-shadow, transform;
+  transition-property:
+    color,
+    background-color,
+    border-color,
+    box-shadow,
+    transform;
   transition-duration: 200ms;
+}
+
+/* Small-screen text and layout safety */
+@media (max-width: 425px) {
+  body {
+    overflow-wrap: break-word;
+  }
 }
