@@ -29,13 +29,13 @@ export default function Profile(props: PageProps<"/u/[handle]">) {
   return (
     <Suspense
       fallback={
-        <div className="w-full">
+        <main className="w-full px-5 py-10">
           <div className="mx-auto max-w-5xl">
             <p className="text-sm font-medium text-ink/70" role="status">
               Loading profile...
             </p>
           </div>
-        </div>
+        </main>
       }
     >
       <ProfileBody params={props.params} />
@@ -68,7 +68,7 @@ async function ProfileBody({
   );
 
   return (
-    <div className="w-full">
+    <main className="w-full px-5 py-10">
       <div className="mx-auto w-full max-w-5xl">
         {/* Profile header */}
         <header className="mb-5 flex flex-col gap-5 rounded-3xl border border-ink/10 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-8">
@@ -133,9 +133,7 @@ async function ProfileBody({
 
           <div className="rounded-3xl border border-ink/10 bg-white p-6 shadow-sm sm:p-7">
             <div className="mb-5 flex items-center justify-between">
-              <p className="text-sm font-semibold text-ink/70">
-                Total logs
-              </p>
+              <p className="text-sm font-semibold text-ink/70">Total logs</p>
 
               <FileText className="size-6 text-green" strokeWidth={1.8} />
             </div>
@@ -168,9 +166,7 @@ async function ProfileBody({
               </p>
             </div>
 
-            <p className="text-xs text-ink/70">
-              Builder&apos;s local time
-            </p>
+            <p className="text-xs text-ink/70">Builder&apos;s local time</p>
           </div>
 
           <div className="grid grid-cols-7 gap-2 sm:gap-4">
@@ -284,9 +280,7 @@ async function ProfileBody({
                 strokeWidth={1.5}
               />
 
-              <h3 className="mt-3 font-bold text-ink">
-                No logs yet
-              </h3>
+              <h3 className="mt-3 font-bold text-ink">No logs yet</h3>
 
               <p className="mt-1 text-sm text-ink/70">
                 This builder hasn&apos;t shared any updates.
@@ -327,6 +321,6 @@ async function ProfileBody({
           )}
         </section>
       </div>
-    </div>
+    </main>
   );
 }

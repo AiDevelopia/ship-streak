@@ -1,68 +1,15 @@
 
-"use client";
-
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { FileText, SquarePen } from "lucide-react";
 import type { Builder, Log } from "@/lib/types";
-import { createClient } from "@/lib/supabase/client";
-import { getSupabaseConfig } from "@/lib/supabase/config";
 
 type Props = {
   logs: Log[];
   builders: Builder[];
 };
 
-type AuthStatus = "checking" | "signed-in" | "signed-out";
-
 export default function LatestLogsClient({ logs, builders }: Props) {
-  const configured = Boolean(getSupabaseConfig());
-
-  const [authStatus, setAuthStatus] = useState<AuthStatus>(
-    configured ? "checking" : "signed-out"
-  );
-
-  useEffect(() => {
-    if (!configured) return;
-
-    const supabase = createClient();
-
-    if (!supabase) return;
-
-    let active = true;
-
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (active) {
-        setAuthStatus(session?.user ? "signed-in" : "signed-out");
-      }
-    });
-
-    void supabase.auth.getUser().then(({ data, error }) => {
-      if (active) {
-        setAuthStatus(!error && data.user ? "signed-in" : "signed-out");
-      }
-    });
-
-    return () => {
-      active = false;
-      subscription.unsubscribe();
-    };
-  }, [configured]);
-
-  if (authStatus === "checking") {
-    return (
-      <p
-        className="mt-5 rounded-xl border border-[#e5e9e7] bg-white p-5 text-sm text-gray-500"
-        role="status"
-      >
-        Loading latest logs...
-      </p>
-    );
-  }
-
-  if (authStatus === "signed-out" || logs.length === 0) {
+  if (logs.length === 0) {
     return (
       <div
         className="mt-5 flex min-h-64 flex-col items-center justify-center rounded-xl border border-dashed border-[#a6b9ad] bg-[#f5faf6] px-6 py-8 text-center"

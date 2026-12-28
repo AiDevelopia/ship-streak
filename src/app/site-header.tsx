@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
@@ -9,10 +9,15 @@ import AuthButton from "./auth-button";
 
 export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [authMessage, setAuthMessage] = useState("");
 
-  function closeMenu() {
+  const closeMenu = () => {
     setMenuOpen(false);
-  }
+  };
+
+  const handleAuthMessage = useCallback((message: string) => {
+    setAuthMessage(message);
+  }, []);
 
   const linkClass =
     "text-sm font-semibold text-white transition hover:text-sun";
@@ -53,7 +58,7 @@ export default function SiteHeader() {
             Leaderboard
           </Link>
 
-          <AuthButton />
+          <AuthButton onMessageChange={handleAuthMessage} />
         </div>
 
         {/* Mobile menu button */}
@@ -62,9 +67,7 @@ export default function SiteHeader() {
           onClick={() => setMenuOpen((open) => !open)}
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition hover:bg-white/10 md:hidden"
           aria-label={
-            menuOpen
-              ? "Close navigation menu"
-              : "Open navigation menu"
+            menuOpen ? "Close navigation menu" : "Open navigation menu"
           }
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
@@ -72,6 +75,18 @@ export default function SiteHeader() {
           {menuOpen ? <X size={25} /> : <Menu size={25} />}
         </button>
       </nav>
+
+      {/* Authentication message stays visible even when the mobile menu is closed */}
+      {authMessage && (
+        <div className="border-t border-white/15 px-5 py-3">
+          <p
+            role="status"
+            className="mx-auto w-full max-w-7xl text-sm text-white"
+          >
+            {authMessage}
+          </p>
+        </div>
+      )}
 
       {/* Mobile navigation */}
       {menuOpen && (
@@ -104,7 +119,7 @@ export default function SiteHeader() {
               Leaderboard
             </Link>
 
-            <AuthButton />
+            <AuthButton onMessageChange={handleAuthMessage} />
           </div>
         </div>
       )}

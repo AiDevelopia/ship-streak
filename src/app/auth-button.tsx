@@ -7,6 +7,10 @@ import { createClient } from "@/lib/supabase/client";
 import { getSupabaseConfig } from "@/lib/supabase/config";
 import { getSafeRedirectPath } from "@/lib/safe-redirect";
 
+type AuthButtonProps = {
+  onMessageChange?: (message: string) => void;
+};
+
 function getDisplayName(user: User): string {
   const metadata = user.user_metadata;
 
@@ -19,10 +23,11 @@ function getDisplayName(user: User): string {
   );
 }
 
-export default function AuthButton() {
+export default function AuthButton({
+  onMessageChange,
+}: AuthButtonProps) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState("");
 
   const configured = Boolean(getSupabaseConfig());
 
@@ -54,7 +59,7 @@ export default function AuthButton() {
     if (currentUrl.searchParams.get("authError") === "1") {
       window.setTimeout(() => {
         if (active) {
-          setMessage(
+          onMessageChange?.(
             "Sign-in was cancelled or couldn't be completed. Please try again.",
           );
         }
@@ -73,7 +78,7 @@ export default function AuthButton() {
       active = false;
       subscription.unsubscribe();
     };
-  }, [configured]);
+  }, [configured, onMessageChange]);
 
   async function signIn() {
     const supabase = createClient();
@@ -81,7 +86,7 @@ export default function AuthButton() {
     if (!supabase) return;
 
     setLoading(true);
-    setMessage("");
+    onMessageChange?.("");
 
     try {
       const currentUrl = new URL(window.location.href);
@@ -107,11 +112,11 @@ export default function AuthButton() {
       });
 
       if (error) {
-        setMessage("Couldn't start sign-in. Please try again.");
+        onMessageChange?.("Couldn't start sign-in. Please try again.");
         setLoading(false);
       }
     } catch {
-      setMessage("Something went wrong. Please try again.");
+      onMessageChange?.("Something went wrong. Please try again.");
       setLoading(false);
     }
   }
@@ -122,18 +127,18 @@ export default function AuthButton() {
     if (!supabase) return;
 
     setLoading(true);
-    setMessage("");
+    onMessageChange?.("");
 
     try {
       const { error } = await supabase.auth.signOut();
 
       if (error) {
-        setMessage("Couldn't sign out. Please try again.");
+        onMessageChange?.("Couldn't sign out. Please try again.");
       } else {
         setUser(null);
       }
     } catch {
-      setMessage("Something went wrong. Please try again.");
+      onMessageChange?.("Something went wrong. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -169,15 +174,6 @@ export default function AuthButton() {
         >
           {loading ? "Connecting..." : "Sign in with GitHub"}
         </button>
-      )}
-
-      {message && (
-        <p
-          role="status"
-          className="max-w-64 text-right text-xs text-white"
-        >
-          {message}
-        </p>
       )}
     </div>
   );

@@ -8,21 +8,25 @@ export default function Error({
   reset: () => void;
 }) {
   return (
-    <div className="mt-8 border-2 border-ink p-6" role="alert">
-      <h2 className="text-xl font-bold">
-        Something went wrong.
-      </h2>
+    <main className="w-full px-5 py-10">
+      <div className="mx-auto w-full max-w-5xl">
+        <div className="mt-2 rounded-xl border-2 border-ink bg-white p-6" role="alert">
+          <h2 className="text-xl font-bold">
+            Something went wrong.
+          </h2>
 
-      <p className="mt-2">
-        We couldn&apos;t load this profile. Please try again.
-      </p>
+          <p className="mt-2">
+            We couldn&apos;t load this profile. Please try again.
+          </p>
 
-      <button
-        onClick={() => reset()}
-        className="mt-4 border-2 border-ink bg-sun px-4 py-2 font-bold"
-      >
-        Try again
-      </button>
-    </div>
+          <button
+            onClick={() => reset()}
+            className="mt-4 rounded-lg border-2 border-ink bg-sun px-4 py-2 font-bold"
+          >
+            Try again
+          </button>
+        </div>
+      </div>
+    </main>
   );
 }

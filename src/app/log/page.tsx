@@ -5,7 +5,13 @@ import PostLogForm from "./post-log-form";
 
 export default function PostLog() {
   return (
-    <Suspense fallback={<p>Loading log form...</p>}>
+    <Suspense
+      fallback={
+        <main className="w-full px-5 py-10">
+          <p role="status">Loading log form...</p>
+        </main>
+      }
+    >
       <PostLogContent />
     </Suspense>
   );
@@ -18,19 +24,21 @@ async function PostLogContent() {
   ]);
 
   return (
-    <div className="mx-auto w-full max-w-3xl">
-      <h1 className="text-4xl font-extrabold">
-        Post today&apos;s log
-      </h1>
+    <main className="w-full px-5 py-10">
+      <div className="mx-auto w-full max-w-3xl">
+        <h1 className="text-4xl font-extrabold">
+          Post today&apos;s log
+        </h1>
 
-      <p className="mt-3">
-        Share one thing you built today. Keep your streak going.
-      </p>
+        <p className="mt-3">
+          Share one thing you built today. Keep your streak going.
+        </p>
 
-      <PostLogForm
-        initialLogs={logs}
-        builders={builders}
-      />
-    </div>
+        <PostLogForm
+          initialLogs={logs}
+          builders={builders}
+        />
+      </div>
+    </main>
   );
 }
