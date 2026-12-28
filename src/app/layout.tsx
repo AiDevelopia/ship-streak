@@ -26,11 +26,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${bricolage.variable} h-full antialiased`}
     >
       <body className="flex min-h-screen w-full flex-col bg-sky font-sans text-ink">
+        {/* Header */}
         <header className="relative z-20 w-full bg-[#07502f] text-white shadow-sm">
-          <nav className="mx-auto flex max-w-3xl flex-wrap items-center gap-x-4 gap-y-3 px-5 py-4 sm:gap-6">
+          <nav className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-8 lg:px-12">
+            {/* Brand - left side */}
             <Link
               href="/"
-              className="flex items-center gap-2 text-xl font-extrabold tracking-tight transition hover:text-[#ffc64b]"
+              className="flex shrink-0 items-center gap-2 text-xl font-extrabold tracking-tight transition hover:text-[#ffc64b] sm:text-2xl"
             >
               <Image
                 src="/icon.svg"
@@ -43,24 +45,25 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               Ship Streak
             </Link>
 
-            <div className="ml-auto flex flex-wrap items-center justify-end gap-3 sm:gap-6">
+            {/* Navigation - right side */}
+            <div className="flex flex-wrap items-center justify-end gap-3 sm:gap-6">
               <Link
                 href="/log"
-                className="text-sm sm:text-base"
+                className="rounded-lg px-2 py-2 text-sm font-semibold text-white/90 transition hover:bg-white/10 hover:text-[#ffc64b] sm:text-base"
               >
                 Post a log
               </Link>
 
               <Link
                 href="/about"
-                className="text-sm sm:text-base"
+                className="rounded-lg px-2 py-2 text-sm font-semibold text-white/90 transition hover:bg-white/10 hover:text-[#ffc64b] sm:text-base"
               >
                 About
               </Link>
 
               <Link
                 href="/leaderboard"
-                className="text-sm sm:text-base"
+                className="rounded-lg px-2 py-2 text-sm font-semibold text-white/90 transition hover:bg-white/10 hover:text-[#ffc64b] sm:text-base"
               >
                 Leaderboard
               </Link>
@@ -70,9 +73,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </nav>
         </header>
 
-        <div className="w-full flex-1">{children}</div>
+        {/* Page content */}
+        <main className="w-full flex-1">{children}</main>
 
-        {/* Footer from the latest main branch */}
+        {/* Footer */}
         <footer className="mb-0 w-full rounded-none bg-green px-6 py-10 text-white md:px-10 md:py-12">
           <div className="mx-auto max-w-7xl">
             <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
@@ -88,6 +92,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                       className="h-10 w-10 rounded-full object-contain"
                     />
                   </div>
+
                   <span className="text-2xl font-extrabold">
                     Ship Streak
                   </span>
@@ -107,6 +112,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               {/* Explore */}
               <div>
                 <h3 className="mb-4 text-lg font-bold">Explore</h3>
+
                 <ul className="space-y-2 text-white/80">
                   <li>
                     <Link className="transition hover:text-sun" href="/">
@@ -137,6 +143,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               {/* Contribute */}
               <div>
                 <h3 className="mb-4 text-lg font-bold">Contribute</h3>
+
                 <ul className="space-y-2 text-white/80">
                   <li>
                     <a
@@ -184,6 +191,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               {/* Community */}
               <div>
                 <h3 className="mb-4 text-lg font-bold">Community</h3>
+
                 <ul className="space-y-2 text-white/80">
                   <li>
                     <a
