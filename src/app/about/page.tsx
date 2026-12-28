@@ -12,7 +12,7 @@ const principles = [
     number: "01",
     title: "Progress over perfection.",
     description:
-      "You don&apos;t need to build something extraordinary every day. A small improvement, a fixed bug or a new idea is progress worth sharing.",
+      "You don't need to build something extraordinary every day. A small improvement, a fixed bug or a new idea is progress worth sharing.",
   },
   {
     number: "02",
