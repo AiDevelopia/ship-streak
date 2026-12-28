@@ -71,7 +71,7 @@ async function ProfileBody({
     <div className="w-full">
       <div className="mx-auto w-full max-w-5xl">
         {/* Profile header */}
-        <header className="mb-8 flex flex-col gap-5 rounded-3xl border border-ink/10 bg-white p-5 shadow-sm sm:mb-10 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <header className="mb-5 flex flex-col gap-5 rounded-3xl border border-ink/10 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div className="flex min-w-0 items-center gap-4 sm:gap-6">
             {/* Emoji-safe circular initial avatar */}
             <div
@@ -107,7 +107,7 @@ async function ProfileBody({
         {/* Statistics */}
         <section
           aria-label="Profile statistics"
-          className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2"
+          className="mb-5 grid grid-cols-1 gap-4 sm:grid-cols-2"
         >
           <div className="rounded-3xl bg-sun p-6 sm:p-7">
             <div className="mb-5 flex items-center justify-between">
@@ -152,7 +152,7 @@ async function ProfileBody({
         </section>
 
         {/* Weekly activity */}
-        <section className="mb-6 rounded-3xl border border-ink/10 bg-white p-5 shadow-sm sm:p-7">
+        <section className="mb-5 rounded-3xl border border-ink/10 bg-white p-5 shadow-sm sm:p-7">
           <div className="mb-6 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <div className="mb-2 flex items-center gap-2">
