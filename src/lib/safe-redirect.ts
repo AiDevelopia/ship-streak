@@ -21,6 +21,10 @@ export function getSafeRedirectPath(
       return "/";
     }
 
+    if (destination.pathname.startsWith("//")) {
+      return "/";
+    }
+
     return (
       destination.pathname +
       destination.search +
