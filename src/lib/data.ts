@@ -18,6 +18,7 @@ const supabase = getSupabase();
 
 function toBuilder(row: Record<string, unknown>): Builder {
   return {
+    user_id: (row.user_id as string) ?? "",
     handle: row.handle as string,
     name: row.name as string,
     timeZone: (row.time_zone as string) ?? "",
@@ -65,7 +66,11 @@ export async function getBuilder(handle: string): Promise<Builder | undefined> {
 export async function getLogs(handle?: string): Promise<Log[]> {
   await connection();
   if (supabase) {
-    let query = supabase.from("logs").select("*").order("date", { ascending: false });
+    let query = supabase
+      .from("logs")
+      .select("*")
+      .order("date", { ascending: false })
+      .order("created_at", { ascending: false });
     if (handle) {
       query = query.eq("handle", handle);
     }

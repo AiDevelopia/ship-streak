@@ -3,10 +3,10 @@
 import type { Builder, Log } from "./types";
 
 export const SAMPLE_BUILDERS: Builder[] = [
-  { handle: "ada", name: "Ada", timeZone: "Africa/Lagos", restDays: [0], holidays: [], role: "Frontend" },
-  { handle: "kofi", name: "Kofi", timeZone: "Africa/Accra", restDays: [], holidays: [], role: "Backend" },
-  { handle: "mira", name: "Mira", timeZone: "Europe/Berlin", restDays: [6, 0], holidays: [], role: "Designer" },
-  { handle: "sam", name: "Sam", timeZone: "America/New_York", restDays: [], holidays: [day(1), day(2)], role: "Tester" },
+  { user_id: "sample-ada", handle: "ada", name: "Ada", timeZone: "Africa/Lagos", restDays: [0], holidays: [], role: "Frontend" },
+  { user_id: "sample-kofi", handle: "kofi", name: "Kofi", timeZone: "Africa/Accra", restDays: [], holidays: [], role: "Backend" },
+  { user_id: "sample-mira", handle: "mira", name: "Mira", timeZone: "Europe/Berlin", restDays: [6, 0], holidays: [], role: "Designer" },
+  { user_id: "sample-sam", handle: "sam", name: "Sam", timeZone: "America/New_York", restDays: [], holidays: [day(1), day(2)], role: "Tester" },
 ];
 
 /** YYYY-MM-DD for `daysAgo` days before `from` (UTC), so the sample data always looks fresh. */

@@ -1,6 +1,7 @@
 // The shapes the app works with. The database tables (task #9) should match these.
 
 export interface Builder {
+  user_id: string;
   handle: string;
   name: string;
   /** IANA time zone, e.g. "Africa/Lagos". A "day" is the builder's own day. */
