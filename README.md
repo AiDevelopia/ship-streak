@@ -18,6 +18,8 @@ Not in v1: teams, payments, a mobile app, notifications, AI features.
 
 You need Node.js 20 or newer. No keys, no database: it runs on sample data.
 
+Make sure you have forked the repo first (See [CONTRIBUTING.md](CONTRIBUTING.md)). Then replace `<your-username>` with your GitHub profile username.
+
 ```bash
 git clone https://github.com/<your-username>/ship-streak.git
 cd ship-streak
