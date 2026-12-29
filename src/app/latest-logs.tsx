@@ -9,7 +9,7 @@ type Props = {
 };
 
 export default function LatestLogsClient({ logs, builders }: Props) {
-  // Display every log, newest first.
+  // Show all logs, newest first.
   const latestLogs = [...logs].sort((a, b) =>
     b.date.localeCompare(a.date)
   );
@@ -60,7 +60,7 @@ export default function LatestLogsClient({ logs, builders }: Props) {
             key={log.id}
             className="flex min-w-0 items-start gap-4 rounded-2xl border border-[#e5e9e7] bg-white px-4 py-4 shadow-sm transition hover:border-[#b6cabe] sm:gap-5 sm:px-7"
           >
-            {/* Clicking the avatar opens the builder profile */}
+            {/* Avatar opens the builder profile */}
             <Link
               href={`/u/${log.handle}`}
               aria-label={`Open ${name}'s profile`}
@@ -71,7 +71,7 @@ export default function LatestLogsClient({ logs, builders }: Props) {
 
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                {/* Clicking the name also opens the profile */}
+                {/* Builder name opens the profile too */}
                 <Link
                   href={`/u/${log.handle}`}
                   className="font-bold text-ink hover:underline"
@@ -91,7 +91,7 @@ export default function LatestLogsClient({ logs, builders }: Props) {
                 {log.text}
               </p>
 
-              {/* Show an external link only when the log has a valid URL */}
+              {/* Optional external link */}
               {log.link && /^https?:\/\//i.test(log.link) && (
                 <a
                   href={log.link}

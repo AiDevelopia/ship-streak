@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import { Suspense } from "react";
 import {
@@ -9,7 +10,6 @@ import {
 import { getBuilders, getLogs, streakFor } from "@/lib/data";
 import LatestLogsClient from "./latest-logs";
 import StreakCard from "./StreakCard";
-
 
 export default function Home() {
   return (
@@ -67,11 +67,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* Yearly community activity calendar */}
-      <Suspense fallback={<ActivityLoading />}>
-        
-      </Suspense>
 
       {/* Main content */}
       <section className="mx-auto grid w-full min-w-0 max-w-6xl grid-cols-1 gap-7 px-4 py-8 sm:px-8 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,0.9fr)]">
@@ -227,25 +222,6 @@ async function TopStreaks() {
         View leaderboard
         <ArrowRight size={16} />
       </Link>
-    </div>
-  );
-}
-
-function ActivityLoading() {
-  return (
-    <div
-      className="mx-auto mt-8 w-full max-w-6xl px-4 sm:px-8"
-      role="status"
-    >
-      <div className="animate-pulse rounded-xl border border-[#e5e9e7] bg-white p-6">
-        <div className="h-6 w-48 rounded bg-ink/10" />
-        <div className="mt-5 h-4 w-full rounded bg-ink/10" />
-        <div className="mt-3 h-20 w-full rounded bg-ink/10" />
-      </div>
-
-      <span className="sr-only">
-        Loading community activity...
-      </span>
     </div>
   );
 }
