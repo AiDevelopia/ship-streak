@@ -80,6 +80,18 @@ export default function LatestLogsClient({ logs, builders }: Props) {
               <p className="mt-1 break-words text-sm leading-relaxed text-[#26382e]">
                 {log.text}
               </p>
+              
+
+              {log.link && /^https?:\/\//i.test(log.link) && (
+                <a
+                  href={log.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 block break-all text-sm text-green underline underline-offset-2 hover:brightness-75"
+                >
+                  {log.link}
+                </a>
+              )}
             </div>
           </li>
         );
