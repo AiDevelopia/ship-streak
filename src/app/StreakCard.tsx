@@ -5,8 +5,6 @@ import { getBuilders, streakFor } from "@/lib/data";
 import { createClient } from "@/lib/supabase/server";
 import AuthButton from "./auth-button";
 
-// DATA 1: return the signed-in user's handle, or null when signed out.
-// Replace this with your real auth check.
 // Return the signed-in user's name, or null when signed out.
 async function getSignedInHandle(): Promise<string | null> {
   const supabase = await createClient();
@@ -19,15 +17,15 @@ async function getSignedInHandle(): Promise<string | null> {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const name = user?.user_metadata?.user_name;
+  const name = user?.user_metadata?.name;
 
   return typeof name === "string" ? name : null;
 }
 
 // Awning colors: green, red, blue, yellow
-// Same user always gets the same color
-const AWNING_COLORS = ["#0F5132", "#D94F4F", "#3B82F6", "#FFC24B"];
+const AWNING_COLORS = ["#105033", "#c0391f", "#1f5fa8", "#ffc24b"];
 
+// Same user always gets the same color
 function colorFor(handle: string): string {
   let hash = 0;
 
@@ -46,7 +44,7 @@ function randomColor(): string {
 }
 
 export default async function StreakCard() {
-  await connection(); // fresh number on every visit
+  await connection();
 
   const handle = await getSignedInHandle();
 
@@ -69,6 +67,7 @@ export default async function StreakCard() {
 
 interface StreakStallProps {
   streak?: number;
+  heading?: string;
   color?: string;
 }
 
@@ -82,12 +81,10 @@ const CSS = `
   background: #08291b;
   box-shadow: 0 28px 56px rgba(0,0,0,.4), inset 0 0 0 1px rgba(255,255,255,.14);
 }
-
 .cs-awning {
   display: flex;
   filter: drop-shadow(0 8px 8px rgba(0,0,0,.35));
 }
-
 .cs-awning i {
   flex: 1;
   height: 52px;
@@ -96,22 +93,18 @@ const CSS = `
   transform-origin: top;
   animation: cs-drop .6s cubic-bezier(.2,1.5,.4,1) both;
 }
-
 .cs-awning i:nth-child(odd) {
   background: var(--stripe);
 }
-
 .cs-body {
   padding: 34px 20px 34px;
 }
-
 .cs-board {
   display: flex;
   justify-content: center;
   gap: 10px;
   perspective: 600px;
 }
-
 .cs-flap {
   position: relative;
   width: 92px;
@@ -129,7 +122,6 @@ const CSS = `
   transform-origin: center;
   animation: cs-flip .7s cubic-bezier(.3,1.4,.5,1) both;
 }
-
 .cs-flap::after {
   content: "";
   position: absolute;
@@ -140,7 +132,6 @@ const CSS = `
   margin-top: -1px;
   background: #03140c;
 }
-
 .cs-flap:empty::before {
   content: "";
   width: 34px;
@@ -149,7 +140,6 @@ const CSS = `
   background: #ffc24b;
   opacity: .35;
 }
-
 .cs-label {
   display: block;
   margin-top: 30px;
@@ -159,7 +149,6 @@ const CSS = `
   letter-spacing: .45em;
   text-transform: uppercase;
 }
-
 .cs-heading {
   display: inline-block;
   margin: 20px 0 0;
@@ -171,23 +160,17 @@ const CSS = `
   font-size: 21px;
   font-weight: 700;
 }
-
 @keyframes cs-drop {
-  from {
-    transform: scaleY(0);
-  }
+  from { transform: scaleY(0); }
 }
-
 @keyframes cs-flip {
   from {
     opacity: 0;
     transform: rotateX(-90deg);
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .cs-awning i,
-  .cs-flap {
+  .cs-awning i, .cs-flap {
     animation: none;
   }
 }
@@ -195,17 +178,20 @@ const CSS = `
 
 function StreakStall({
   streak,
+  heading = "Keep the fire alive.",
   color = AWNING_COLORS[0],
 }: StreakStallProps) {
   const signedOut = streak === undefined;
+
   const digits = signedOut
     ? ["", ""]
     : String(streak).padStart(2, "0").split("");
 
-  const heading = "Keep the fire alive.";
-
   return (
-    <div className="cs" style={{ "--stripe": color } as CSSProperties}>
+    <div
+      className="cs"
+      style={{ "--stripe": color } as CSSProperties}
+    >
       <style>{CSS}</style>
 
       <div className="cs-awning" aria-hidden="true">

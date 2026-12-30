@@ -17,9 +17,16 @@ function day(daysAgo: number, from = new Date()): string {
 }
 
 export function sampleLogs(now = new Date()): Log[] {
-  const plan: Record<string, { ago: number; text: string }[]> = {
+  const plan: Record<
+    string,
+    { ago: number; text: string; link?: string }[]
+  > = {
     ada: [
-      { ago: 0, text: "Hooked the log list up to sample data." },
+      {
+        ago: 0,
+        text: "Hooked the log list up to sample data.",
+        link: "https://github.com/AiDevelopia/ship-streak",
+      },
       { ago: 1, text: "Header and layout pass." },
       { ago: 2, text: "Read the README on a fresh laptop, fixed two steps." },
     ],
@@ -38,6 +45,12 @@ export function sampleLogs(now = new Date()): Log[] {
   };
 
   return Object.entries(plan).flatMap(([handle, entries]) =>
-    entries.map(({ ago, text }) => ({ id: `${handle}-${ago}`, handle, date: day(ago, now), text })),
+    entries.map(({ ago, text, link }) => ({
+      id: `${handle}-${ago}`,
+      handle,
+      date: day(ago, now),
+      text,
+      ...(link ? { link } : {}),
+    })),
   );
 }
