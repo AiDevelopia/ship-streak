@@ -62,7 +62,10 @@ export default function SiteHeader() {
             Leaderboard
           </Link>
 
-          <AuthButton onMessageChange={handleAuthMessage} />
+          <AuthButton
+            onMessageChange={handleAuthMessage}
+            onNavigate={closeMenu}
+          />
         </div>
 
         {/* Mobile menu button */}
@@ -100,11 +103,18 @@ export default function SiteHeader() {
               About
             </Link>
 
-            <Link href="/leaderboard" onClick={closeMenu} className={linkClass}>
+            <Link
+              href="/leaderboard"
+              onClick={closeMenu}
+              className={linkClass}
+            >
               Leaderboard
             </Link>
 
-            <AuthButton onMessageChange={handleAuthMessage} />
+            <AuthButton
+              onMessageChange={handleAuthMessage}
+              onNavigate={closeMenu}
+            />
           </div>
         </div>
       )}
