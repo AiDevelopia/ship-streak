@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useCallback, useState } from "react";
@@ -23,7 +22,7 @@ export default function SiteHeader() {
     "text-sm font-semibold text-white transition hover:text-sun";
 
   return (
-    <header className="sticky top-0 z-50 w-full min-w-0 bg-green text-white shadow-sm">
+    <header className="sticky top-0 z-50 w-full min-w-0 bg-green text-white">
       <nav className="mx-auto flex min-h-16 w-full min-w-0 max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-5 md:px-8">
         <Link
           href="/"
@@ -95,27 +94,15 @@ export default function SiteHeader() {
           className="w-full min-w-0 border-t border-white/15 px-5 py-5 md:hidden"
         >
           <div className="flex min-w-0 flex-col items-start gap-5">
-            <Link
-              href="/log"
-              onClick={closeMenu}
-              className={linkClass}
-            >
+            <Link href="/log" onClick={closeMenu} className={linkClass}>
               Post a log
             </Link>
 
-            <Link
-              href="/about"
-              onClick={closeMenu}
-              className={linkClass}
-            >
+            <Link href="/about" onClick={closeMenu} className={linkClass}>
               About
             </Link>
 
-            <Link
-              href="/leaderboard"
-              onClick={closeMenu}
-              className={linkClass}
-            >
+            <Link href="/leaderboard" onClick={closeMenu} className={linkClass}>
               Leaderboard
             </Link>
 
@@ -123,6 +110,12 @@ export default function SiteHeader() {
           </div>
         </div>
       )}
+
+      {/* Gold glow line */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 bg-gradient-to-r from-transparent via-sun to-transparent"
+      />
     </header>
   );
 }
