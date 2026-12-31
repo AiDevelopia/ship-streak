@@ -9,3 +9,4 @@ Format: `- Your Name (@github-username), your role, your city or country (option
 - Ahmed Reyyan (@AhmedReyyan) Full Stack Engineer, Pakistan
 - Munazza Tamim (@MUNAZZA-TAMIM), Full Stack Engineer, India
 - Aliyu Gambo Aliyu (@Aliyugambo), Backend Engineer, Nigeria
+- Naveen (@vnaveen-dev), learning MERN stack, Tamil Nadu
