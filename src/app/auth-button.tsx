@@ -1,7 +1,7 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import type { User } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/client";
 import { getSupabaseConfig } from "@/lib/supabase/config";
@@ -26,6 +26,7 @@ function getDisplayName(user: User): string {
 export default function AuthButton({
   onMessageChange,
 }: AuthButtonProps) {
+  const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -136,6 +137,8 @@ export default function AuthButton({
         onMessageChange?.("Couldn't sign out. Please try again.");
       } else {
         setUser(null);
+        // Re-render server components (the streak card) with the signed-out cookies.
+        router.refresh();
       }
     } catch {
       onMessageChange?.("Something went wrong. Please try again.");
