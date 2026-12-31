@@ -6,9 +6,14 @@ import type { Builder, Log } from "@/lib/types";
 type Props = {
   logs: Log[];
   builders: Builder[];
+  personal?: boolean;
 };
 
-export default function LatestLogsClient({ logs, builders }: Props) {
+export default function LatestLogsClient({
+  logs,
+  builders,
+  personal = false,
+}: Props) {
   if (logs.length === 0) {
     return (
       <div
@@ -23,11 +28,13 @@ export default function LatestLogsClient({ logs, builders }: Props) {
         />
 
         <h3 className="mt-4 text-lg font-bold text-ink">
-          No logs yet
+          {personal ? "No logs yet" : "No logs yet"}
         </h3>
 
         <p className="mt-1 max-w-xs text-sm text-gray-600">
-          Be the first builder to share what you&apos;re building!
+          {personal
+            ? "You haven't posted anything yet. Share what you're building and start your streak!"
+            : "Be the first builder to share what you're building!"}
         </p>
 
         <Link
@@ -35,14 +42,14 @@ export default function LatestLogsClient({ logs, builders }: Props) {
           className="mt-4 inline-flex items-center gap-2 rounded-lg bg-green px-5 py-2.5 text-sm font-semibold text-white transition hover:brightness-110"
         >
           <SquarePen size={16} strokeWidth={2.5} />
-          Post your first log
+          {personal ? "Post a log" : "Post your first log"}
         </Link>
       </div>
     );
   }
 
   const names = new Map(
-    builders.map((builder) => [builder.handle, builder.name])
+    builders.map((builder) => [builder.handle, builder.name]),
   );
 
   return (
@@ -80,7 +87,6 @@ export default function LatestLogsClient({ logs, builders }: Props) {
               <p className="mt-1 break-words text-sm leading-relaxed text-[#26382e]">
                 {log.text}
               </p>
-              
 
               {log.link && /^https?:\/\//i.test(log.link) && (
                 <a

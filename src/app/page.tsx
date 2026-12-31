@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import { Suspense } from "react";
 import {
@@ -7,7 +8,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { getBuilders, getLogs, streakFor } from "@/lib/data";
-import LatestLogsClient from "./latest-logs";
+import HomeLogsClient from "./home-logs";
 import StreakCard from "./StreakCard";
 
 export default function Home() {
@@ -69,18 +70,8 @@ export default function Home() {
 
       {/* Main content */}
       <section className="mx-auto grid w-full min-w-0 max-w-6xl grid-cols-1 gap-7 px-4 py-8 sm:px-8 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,0.9fr)]">
-        {/* Latest logs */}
+        {/* Personal or public logs */}
         <div className="min-w-0">
-          <div>
-            <h2 className="text-xl font-bold text-ink">
-              Latest logs
-            </h2>
-
-            <p className="mt-1 text-sm text-gray-600">
-              What builders shipped recently.
-            </p>
-          </div>
-
           <Suspense fallback={<LogsLoading />}>
             <LatestLogs />
           </Suspense>
@@ -153,7 +144,7 @@ async function LatestLogs() {
   ]);
 
   return (
-    <LatestLogsClient
+    <HomeLogsClient
       logs={logs}
       builders={builders}
     />
@@ -231,7 +222,7 @@ function LogsLoading() {
       className="mt-5 rounded-xl border border-[#e5e9e7] bg-white p-5 text-sm text-gray-500"
       role="status"
     >
-      Loading latest logs...
+      Loading logs...
     </p>
   );
 }
