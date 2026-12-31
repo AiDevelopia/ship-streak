@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import AuthButton from "./auth-button";
+import Toast from "./toast";
 
 export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -16,6 +17,10 @@ export default function SiteHeader() {
 
   const handleAuthMessage = useCallback((message: string) => {
     setAuthMessage(message);
+  }, []);
+
+  const closeToast = useCallback(() => {
+    setAuthMessage("");
   }, []);
 
   const linkClass =
@@ -75,16 +80,9 @@ export default function SiteHeader() {
         </button>
       </nav>
 
-      {/* Authentication message stays visible even when the mobile menu is closed */}
+      {/* Authentication toast notification */}
       {authMessage && (
-        <div className="border-t border-white/15 px-5 py-3">
-          <p
-            role="status"
-            className="mx-auto w-full max-w-7xl text-sm text-white"
-          >
-            {authMessage}
-          </p>
-        </div>
+        <Toast message={authMessage} onClose={closeToast} />
       )}
 
       {/* Mobile navigation */}

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -137,6 +138,12 @@ export default function AuthButton({
         onMessageChange?.("Couldn't sign out. Please try again.");
       } else {
         setUser(null);
+
+        // Show reusable success toast after successful sign-out.
+        onMessageChange?.(
+          "You've signed out. See you on your next streak!",
+        );
+
         // Re-render server components (the streak card) with the signed-out cookies.
         router.refresh();
       }
