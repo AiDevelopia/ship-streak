@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import { Suspense } from "react";
 import {
@@ -9,6 +8,7 @@ import {
 } from "lucide-react";
 import { getBuilders, getLogs, streakFor } from "@/lib/data";
 import LatestLogsClient from "./latest-logs";
+import StreakCard from "./StreakCard";
 
 export default function Home() {
   return (
@@ -58,20 +58,11 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Decorative sun */}
-          <div
-            aria-hidden="true"
-            className="relative mx-auto flex h-[min(13rem,65vw)] w-[min(13rem,65vw)] max-w-full shrink items-center justify-center md:mr-12 md:h-64 md:w-64 md:shrink-0"
-          >
-            <div className="absolute h-full w-full rounded-full bg-white/[0.04]" />
-            <div className="absolute h-[82%] w-[82%] rounded-full bg-white/[0.055]" />
-            <div className="absolute h-[66%] w-[66%] rounded-full bg-white/[0.07]" />
-            <div className="relative h-[43%] w-[43%] rounded-full bg-sun" />
-
-            <span className="absolute right-0 top-5 text-sun">✦</span>
-            <span className="absolute bottom-5 left-2 text-sun">✦</span>
-            <span className="absolute left-0 top-12 text-sun">·</span>
-            <span className="absolute right-8 bottom-0 text-sun">✦</span>
+          {/* Streak card */}
+          <div className="mx-auto w-full max-w-[340px] md:mr-12 md:w-[340px] md:shrink-0">
+            <Suspense fallback={<div className="h-[370px]" />}>
+              <StreakCard />
+            </Suspense>
           </div>
         </div>
       </section>
