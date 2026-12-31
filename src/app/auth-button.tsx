@@ -275,7 +275,7 @@ export default function AuthButton({
             {profileMenuOpen && (
               <div
                 id="profile-dropdown"
-                className="absolute right-0 top-full z-[60] mt-2 w-48 max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl border border-green/15 bg-white p-1.5 text-ink shadow-xl"
+                className="absolute left-0 top-full z-[60] mt-2 w-48 max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl border border-green/15 bg-white p-1.5 text-ink shadow-xl md:left-auto md:right-0"
               >
                 {githubUsername ? (
                   <Link
