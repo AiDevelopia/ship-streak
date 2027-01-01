@@ -4,6 +4,10 @@ Thanks for building with us. This is volunteer work, not a job offer.
 
 **Never used GitHub?** Start with [FIRST_TIME.md](FIRST_TIME.md): add your name to the contributors list, all in your browser.
 
+## Before you start
+
+You need an approved builder profile: [apply here](https://build.aidevelopia.com/developers/apply). It's free, and beginners are welcome.
+
 ## Take a task
 
 1. Find an open [issue](https://github.com/AiDevelopia/ship-streak/issues). New to this? Look for the `good first issue` label.
