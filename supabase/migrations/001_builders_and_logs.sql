@@ -121,3 +121,26 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row
   execute function public.create_builder();
+
+-- The same limits as the form, enforced by the database.
+alter table public.logs drop constraint if exists logs_text_length;
+alter table public.logs add constraint logs_text_length
+  check (char_length(btrim(text)) between 1 and 280);
+alter table public.logs drop constraint if exists logs_link_http;
+alter table public.logs add constraint logs_link_http
+  check (link is null or link ~* '^https?://');
+
+-- Say who can reach the tables, so this works even when the project doesn't
+-- open new tables by default. Row level security above still decides the rows.
+grant select on public.builders, public.logs to anon, authenticated;
+grant insert, update, delete on public.logs to authenticated;
+
+-- Create builders for people who signed in before the trigger existed.
+insert into public.builders (user_id, handle, name)
+select id,
+       raw_user_meta_data->>'user_name',
+       coalesce(raw_user_meta_data->>'full_name', raw_user_meta_data->>'user_name')
+from auth.users
+where raw_app_meta_data->>'provider' = 'github'
+  and raw_user_meta_data->>'user_name' is not null
+on conflict do nothing;
