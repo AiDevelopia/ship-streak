@@ -1,8 +1,14 @@
 
 "use client";
 
-import { useState, type ClipboardEvent, type SubmitEvent } from "react";
+import {
+  useState,
+  useTransition,
+  type ClipboardEvent,
+  type SubmitEvent,
+} from "react";
 import type { Builder, Log } from "@/lib/types";
+import { postLog } from "./actions";
 
 interface PostLogFormProps {
   initialLogs: Log[];
@@ -17,6 +23,7 @@ export default function PostLogForm({
   const [link, setLink] = useState("");
   const [error, setError] = useState("");
   const [postedLogs, setPostedLogs] = useState<Log[]>([]);
+  const [pending, startTransition] = useTransition();
 
   const builderNames = new Map(
     builders.map((builder) => [builder.handle, builder.name])
@@ -61,26 +68,25 @@ export default function PostLogForm({
       return;
     }
 
-    const now = new Date();
+    const formData = new FormData(event.currentTarget);
 
-    const date = [
-      now.getFullYear(),
-      String(now.getMonth() + 1).padStart(2, "0"),
-      String(now.getDate()).padStart(2, "0"),
-    ].join("-");
+    startTransition(async () => {
+      try {
+        const result = await postLog(formData);
+        if (!result.ok) {
+          setError(result.error);
+          return;
+        }
 
-    const newLog: Log = {
-      id: crypto.randomUUID(),
-      handle: "local-user",
-      date,
-      text: trimmedText,
-      ...(link.trim() ? { link: link.trim() } : {}),
-    };
-
-    setPostedLogs((currentLogs) => [newLog, ...currentLogs]);
-    setText("");
-    setLink("");
-    setError("");
+        const newLog: Log = { id: crypto.randomUUID(), ...result.log };
+        setPostedLogs((currentLogs) => [newLog, ...currentLogs]);
+        setText("");
+        setLink("");
+        setError("");
+      } catch {
+        setError("Your log wasn't saved. Please try again.");
+      }
+    });
   }
 
   return (
@@ -141,9 +147,10 @@ export default function PostLogForm({
 
         <button
           type="submit"
-          className="w-full border-2 border-ink bg-sun px-6 py-3 font-bold hover:opacity-90 sm:w-auto"
+          disabled={pending}
+          className="w-full border-2 border-ink bg-sun px-6 py-3 font-bold hover:opacity-90 disabled:opacity-60 sm:w-auto"
         >
-          Post log
+          {pending ? "Posting..." : "Post log"}
         </button>
       </form>
 
