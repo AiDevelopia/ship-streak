@@ -14,6 +14,7 @@ import {
 import { getBuilder, getLogs, streakFor } from "@/lib/data";
 import { getActivity } from "@/lib/activity";
 import { localDate } from "@/lib/streak";
+import { BUILD_CLOSED, getCertificatesForBuilder } from "@/lib/certificates";
 import CertificateSection from "./certificate-section";
 
 function formatDate(date: string): string {
@@ -58,6 +59,8 @@ async function ProfileBody({
     getLogs(handle),
   ]);
 
+  // Undefined while the build is open: no button and no section.
+  const certificate = BUILD_CLOSED ? getCertificatesForBuilder(handle)[0] : undefined;
 
   const today = localDate(new Date(), builder.timeZone);
 
@@ -99,18 +102,15 @@ async function ProfileBody({
             </div>
           </div>
 
-          {/* Download certificate button */}
-          {["ada", "kofi"].includes(builder.handle.toLowerCase()) && (
-  <a
-    href="#certificates"
-    className="inline-flex items-center gap-2 rounded-lg bg-green-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-green-700"
-  >
-    <FileText className="size-4" />
-    Download certificate
-  </a>
-)}
-        </header>
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex w-fit shrink-0 items-center gap-2 rounded-full bg-sky px-4 py-2 text-sm font-semibold text-green">
+              <span className="size-2 rounded-full bg-green" />
+              Public profile
+            </div>
 
+            
+          </div>
+        </header>
 
         {/* Statistics */}
         <section
@@ -255,10 +255,11 @@ async function ProfileBody({
             </div>
           </div>
         </section>
-            <CertificateSection
-              builderHandle={builder.handle}
-              builderName={builder.name}
-            />
+
+        {certificate && (
+          <CertificateSection certificate={certificate} builderName={builder.name} />
+        )}
+
         {/* Recent logs */}
         <section className="rounded-3xl border border-ink/10 bg-white p-5 shadow-sm sm:p-7">
           <div className="mb-6 flex items-center justify-between gap-3">
