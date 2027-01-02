@@ -1,4 +1,3 @@
-
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import {
@@ -15,6 +14,8 @@ import {
 import { getBuilder, getLogs, streakFor } from "@/lib/data";
 import { getActivity } from "@/lib/activity";
 import { localDate } from "@/lib/streak";
+import { BUILD_CLOSED, getCertificatesForBuilder } from "@/lib/certificates";
+import CertificateSection from "./certificate-section";
 
 function formatDate(date: string): string {
   return new Intl.DateTimeFormat("en", {
@@ -58,6 +59,9 @@ async function ProfileBody({
     getLogs(handle),
   ]);
 
+  // Undefined while the build is open: no button and no section.
+  const certificate = BUILD_CLOSED ? getCertificatesForBuilder(handle)[0] : undefined;
+
   const today = localDate(new Date(), builder.timeZone);
 
   const activity = getActivity(
@@ -98,9 +102,13 @@ async function ProfileBody({
             </div>
           </div>
 
-          <div className="flex w-fit shrink-0 items-center gap-2 rounded-full bg-sky px-4 py-2 text-sm font-semibold text-green">
-            <span className="size-2 rounded-full bg-green" />
-            Public profile
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex w-fit shrink-0 items-center gap-2 rounded-full bg-sky px-4 py-2 text-sm font-semibold text-green">
+              <span className="size-2 rounded-full bg-green" />
+              Public profile
+            </div>
+
+            
           </div>
         </header>
 
@@ -247,6 +255,10 @@ async function ProfileBody({
             </div>
           </div>
         </section>
+
+        {certificate && (
+          <CertificateSection certificate={certificate} builderName={builder.name} />
+        )}
 
         {/* Recent logs */}
         <section className="rounded-3xl border border-ink/10 bg-white p-5 shadow-sm sm:p-7">
